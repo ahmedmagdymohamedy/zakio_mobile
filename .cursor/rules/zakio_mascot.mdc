@@ -1,0 +1,7 @@
+---
+description: Redirect to centralized zakio_mascot rule
+alwaysApply: true
+---
+
+Use canonical rule file only:
+.ai/rules/zakio_mascot.md

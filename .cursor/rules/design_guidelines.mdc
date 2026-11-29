@@ -1,0 +1,7 @@
+---
+description: Redirect to centralized design_guidelines rule
+alwaysApply: true
+---
+
+Use canonical rule file only:
+.ai/rules/design_guidelines.md

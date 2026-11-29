@@ -3,4 +3,6 @@
 library;
 
 abstract class AppConstants {
+  /// How long a clickable takes to sink when pressed and to rise again.
+  static const Duration pressDuration = Duration(milliseconds: 150);
 }

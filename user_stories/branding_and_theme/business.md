@@ -1,0 +1,103 @@
+# Branding and Theme
+_One calm dark look for the whole app built from the Zakio brand — with Zakio, the brand's companion, alive on screen._
+
+## Overview
+The Zakio brand (a friendly purple companion character, round bold letters, a palette of purple, lavender, cream, coral, gold and blue) becomes the look of the app. The app has one smooth dark theme, easy on children's eyes, and every tap answers with a visible press and a small vibration, so children always know their tap worked. Zakio himself appears as a living character the app draws on its own: he breathes, blinks, waves hello, walks, celebrates and can be (briefly) sad — and new animations can be added one by one over time without changing how he works.
+
+## Who it's for
+- **Children (3–6, later up to 12)** — they meet Zakio and tap the big buttons.
+- **Parents** — the decision makers; they see a calm, consistent, trustworthy app.
+- **The owner and the team** — one place to change the look, and one simple way to add a new Zakio animation.
+
+## User stories
+
+### US-01: One smooth dark look everywhere
+**As a** parent or child, **I want** every screen to share one calm dark look, **so that** the app feels like one friendly product and is easy on the eyes.
+**Acceptance criteria:**
+- Every screen, dialog, sheet and message uses the dark background and its layered dark surfaces; there is no light mode and no white screen anywhere.
+- Opening the app shows the dark background from the first instant — no white flash on Android, iPhone or the web page.
+- The phone's status bar and navigation bar icons are light on every screen.
+- Colours come from the brand guideline and keep one meaning everywhere: purple for the main action, gold for rewards, coral for mistakes, blue for hints, lavender for links. A green for "correct" is in place but is not in the brand guideline (to confirm).
+- Text stays readable on its background, in Arabic and in English.
+
+### US-02: Every tap feels alive
+**As a** child or parent, **I want** every button to visibly press down and give a small vibration, **so that** I always know my tap worked.
+**Acceptance criteria:**
+- A button stands on a darker "lip" and sinks onto it when pressed, with a light vibration on press and on release.
+- The main button of a screen is purple standing on the brand's dark purple; the quiet second button is a dark outlined key.
+- A button that can't be pressed yet looks greyed out and does nothing; a button that is working shows a spinner and ignores more taps.
+- The splash screen's "Get Started" button uses this look.
+
+### US-03: Zakio, the living companion
+**As a** child, **I want** Zakio to look alive, **so that** he feels like a friend.
+**Acceptance criteria:**
+- Zakio looks like the brand character: purple hood with a lighter rim, white face, two antennae with round tips, big blue-violet eyes, a gentle smile, soft cheeks, the "Z" badge on his chest, the logo's round flipper arms and tall round legs — with a bigger face and bigger eyes than the logo, to look even cuter.
+- At rest he breathes, sways a little, his antennae bob, he blinks (now and then twice) and glances around; he looks slightly down — at the child.
+- He reads clearly on the dark background (a soft glow behind him) and at small sizes, down to an avatar.
+- When the phone asks for reduced motion, he stays calm: he only blinks and plays the animations he is asked to.
+
+### US-04: Zakio says hello
+**As a** child, **I want** Zakio to wave hello, **so that** I feel welcome.
+**Acceptance criteria:**
+- He dips a little, pops up with his arm thrown high and waves his hand beside his head, with an open-mouthed smile, happy eyes, rosy cheeks and his head tilted toward his hand; his antennae perk up.
+- Little motion marks trail the waving hand, and gold and lavender twinkles pop beside it.
+- The hello lasts about 2.4 seconds and ends exactly in his resting pose.
+- If he is walking (turned away), he turns back toward the child to say hi and keeps walking while he waves.
+
+### US-05: Zakio walks
+**As a** child, **I want** to see Zakio walk, **so that** he feels like he goes on adventures with me.
+**Acceptance criteria:**
+- When he starts walking he turns about 60° toward where he is going — head first — so he no longer looks at the camera; when he stops he turns back to face the child.
+- He walks with short, bouncy steps: his body dips on each footstep and rises in between, he waddles a little, swings his arms against his legs, his head bobs a beat late, his antennae bounce, and a small puff of dust rises behind each heel.
+- He walks right or left, keeps walking until told to stop, and starts and stops smoothly.
+- He can cross the screen at his walking speed, so his feet barely slide on the floor (to confirm on a phone).
+
+### US-06: Zakio celebrates
+**As a** child, **I want** Zakio to celebrate with me, **so that** a success feels like a party.
+**Acceptance criteria:**
+- He crouches, then jumps high with both arms flung up in a V and his round feet dangling and fluttering below him, laughing with closed happy eyes, a wide-open mouth and rosy cheeks; his antennae bounce.
+- Confetti in the brand's colours bursts above him and flutters down around him; white and gold twinkles pop at his sides.
+- He lands with a squash, bounces once more for joy, and ends in his resting pose — about 2.6 seconds in all.
+- If he is walking, he stops, turns to the child to celebrate, then walks on.
+
+### US-07: Zakio is sad — gently
+**As a** child, **I want** Zakio to show when something is sad, **so that** he feels real — without it ever being scary.
+**Acceptance criteria:**
+- He sighs and sits down, knees up and a little apart with the soles of his feet showing and his hands resting on his knees; his antennae droop and his head hangs a little. His badge stays whole the whole time.
+- Worried brows and eyes, his eyes well up and one tear rolls down his cheek; a small grey rain cloud drifts in beside him and drizzles.
+- After a moment he takes a breath, stands back up and returns to his resting pose; the cloud drifts away — about 4.4 seconds in all. Sadness never lasts.
+- If he is walking, he stops and turns to the child first, then walks on afterwards.
+
+## Business rules & constraints
+- **Dark only** — no light theme and no theme switch.
+- **After the child gate** (the moment the parent hands the phone to the child) the experience must be **very smooth and direct for children**: one clear action per screen, big targets, little reading, instant feedback on every tap, kind reactions to mistakes, nothing scary, and no way out to parent-only places without the parent. The child gate itself is not built yet.
+- Zakio's look always comes from the brand logo. The "other states" sheet gives ideas of moods and props, not his look (its cyan antenna tips and gold badge ring are not used); the owner tried its cartoon look and chose the logo look.
+- Zakio is always drawn by the app — never sprite sheets, image frames or videos — so he stays sharp at any size, light on the phone, and new animations can be added one at a time.
+- Zakio is always cute and kind: never scary, never hurt for real.
+- The brand typeface (Aktiv Grotesk) is not used yet; the app keeps its current typeface, which covers Arabic and English (to confirm with the owner).
+
+## Success metrics
+- No screen with a light background, and no white flash when the app opens.
+- Zakio's animations run smoothly, without stutter, on mid-range phones.
+- Children engage with Zakio when he appears (how to measure: to confirm).
+
+## Dependencies & relationships
+- **Introduction and First-Time Onboarding** — the splash screen already uses the dark look and the main button; Zakio is meant to greet children there (not built yet).
+- Every future screen and feature uses this look and these rules.
+
+## Out of scope / non-goals
+- A light theme, or switching themes.
+- The child gate itself.
+- App icon and store artwork.
+- Mascot sounds.
+
+## Not built yet
+- Zakio's other moods from `zakio_other_states.png`: relaxing (in a hammock, a sleepy thought cloud) and confused (a thought bubble with gears, a question mark) — and the many animations to come.
+- Zakio on the app's real screens: today he is shown in the team's mascot preview only.
+- Mascot sounds.
+- The brand typeface (to confirm).
+
+## Sources
+- `zakio brand presentation.pdf` — the business description, the brief, the brand concept ("Play to Learn, Learn to Level Up"), positioning and promise, the logo and its meaning (the mascot as the child's companion), the 3D renders, the colour palette, the typography and the app-icon mockup.
+- `zakio logo/` — the logo and the full-body character (full colour, black, white) as AI, EPS, SVG and PNG.
+- `zakio_other_states.png` — ideas for Zakio's moods and the props around them: relaxation, celebration, sadness, confusion.

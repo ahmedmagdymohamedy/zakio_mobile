@@ -5,6 +5,7 @@ import 'package:zakio/presentation/general_cubit/app_data_cubit/app_data_cubit.d
 import 'package:zakio/presentation/pages/splash/view/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// here the start of your material app.
 
@@ -37,6 +38,11 @@ class MyApp extends StatelessWidget {
         title: "Zakio",
         debugShowCheckedModeBanner: FlavorsConfig.instance.isTest,
         theme: getAppTheme(context),
+        // Dark-only app: light system-bar icons on every screen, app bar or not.
+        builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+          value: appSystemUiOverlayStyle,
+          child: child ?? const SizedBox.shrink(),
+        ),
         home: const SplashScreen(),
         navigatorKey: appKey,
       ),

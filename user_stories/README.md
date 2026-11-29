@@ -40,6 +40,7 @@ Folder names are lowercase snake_case (for example `introduction`).
 | `introduction` | Introduction and First-Time Onboarding | The first experience from app launch to the hand-off to sign-in: a branded splash that routes each user to the right place, and intro screens that show parents the app's educational value. | Not built yet |
 | `security` | Security | Every protection for families' data, the online services and the bill. Today: genuine-app protection — only the real Zakio app on a real Android phone or iPhone can reach the online services; invisible to families. | Built — not enforced yet |
 | `monitoring` | Monitoring | Every way the team learns the app broke for a family. Today: automatic crash reporting on Android and iPhone, readable despite scrambled code. | Built |
+| `branding_and_theme` | Branding and Theme | One calm dark look on every screen built from the Zakio brand, buttons that press down with a vibration, and Zakio the mascot drawn and animated by the app (idle life, hello wave, walk, celebrate, sad). | Built — Zakio shown in the team's mascot preview only |
 | `release` | Release | One step ships each new version to Google Play internal testers and TestFlight, with scrambled code and crash-report keys sent first. | Built — 1.0.0+1 shipped to testing |
 
 Add a row here whenever a new feature folder is created.

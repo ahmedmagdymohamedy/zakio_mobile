@@ -1,5 +1,6 @@
 import 'package:zakio/app/app.dart';
 import 'package:zakio/core/resources/app_colors.dart';
+import 'package:zakio/core/resources/app_dimens.dart';
 import 'package:zakio/core/resources/app_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -14,7 +15,7 @@ class DialogsManager {
       context: appContext,
       barrierDismissible: barrierDismissible,
       barrierColor: backGroundColor,
-      builder: (_) => Dialog(insetPadding: const EdgeInsets.symmetric(horizontal: 20), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)), child: child),
+      builder: (_) => Dialog(insetPadding: const EdgeInsets.symmetric(horizontal: 20), child: child),
     );
   }
 
@@ -30,7 +31,7 @@ class DialogsManager {
   }) async {
     return await showGeneralDialog<T>(
       context: appContext,
-      barrierColor: barrierColor ?? Colors.black.withValues(alpha: 0.5),
+      barrierColor: barrierColor ?? AppColors.scrim,
       barrierDismissible: barrierDismissible,
       barrierLabel: barrierLabel,
       transitionDuration: Duration(milliseconds: animationDurationInMilliseconds),
@@ -39,7 +40,7 @@ class DialogsManager {
           child: Center(
             child: Material(
               type: type,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppDimens.sheetRadius)),
               color: dialogColor,
               child: child,
             ),
@@ -62,7 +63,6 @@ class DialogsManager {
     );
   }
 
-
   static Future<void> showToastMessage(
     String message, {
     Color? backgroundColor,
@@ -75,8 +75,8 @@ class DialogsManager {
       toastLength: toastLength,
       gravity: gravity ?? ToastGravity.BOTTOM,
       timeInSecForIosWeb: toastLength == Toast.LENGTH_LONG ? 3 : 1,
-      backgroundColor: backgroundColor ?? AppColors.gray,
-      textColor: textColor ?? Colors.white,
+      backgroundColor: backgroundColor ?? AppColors.surfaceRaised,
+      textColor: textColor ?? AppColors.textPrimary,
       fontSize: 16,
     );
   }
@@ -90,12 +90,12 @@ class DialogsManager {
       context: appContext,
       isScrollControlled: true,
       isDismissible: barrierDismissible,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       enableDrag: barrierDismissible,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(40),
-          topRight: Radius.circular(40),
+          topLeft: Radius.circular(AppDimens.sheetRadius),
+          topRight: Radius.circular(AppDimens.sheetRadius),
         ),
       ),
       builder: (con) => GestureDetector(
@@ -114,13 +114,14 @@ class DialogsManager {
                     Container(
                       height: 4,
                       width: 80,
-                      decoration: BoxDecoration(color: AppColors.lightGray, borderRadius: BorderRadius.circular(10)),
+                      decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(10)),
                     ),
                     const SizedBox(height: 16),
                     if (title != null) ...[
                       Text(
                         title,
                         style: TextStyle(
+                          color: AppColors.textPrimary,
                           fontSize: 22,
                           fontFamily: AppFonts.titlesFont(appContext),
                           fontWeight: FontWeight.w500,

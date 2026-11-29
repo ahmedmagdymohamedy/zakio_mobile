@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Zakio is dark-only: the window behind the launch and the Flutter UI
+         is the app background (AppColors.background), never white. -->
+    <color name="app_background">#FF14172A</color>
+</resources>

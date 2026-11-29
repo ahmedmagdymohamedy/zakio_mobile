@@ -50,7 +50,10 @@ A repeated block is a bug, not a style choice.
 | Extension on a type (`String`, `BuildContext`, `DateTime`, `Duration`, `Color`) | `lib/core/extensions/<type>_ext.dart` |
 | Validation, regex, input formatters | `lib/core/validations/` |
 | Constants (limits, counts, durations, TTLs) | `lib/core/resources/app_constants.dart` |
-| Colors, fonts, assets | `app_colors.dart`, `app_fonts.dart`, `app_assets.dart` in `lib/core/resources/`; theme in `lib/app/app_theme.dart` |
+| Colors, fonts, assets | `app_colors.dart`, `app_fonts.dart`, `app_assets.dart` in `lib/core/resources/`; theme in `lib/app/app_theme.dart` (dark only — `.ai/rules/design_guidelines.md`) |
+| Sizes, corner radii, spacing, touch targets | `lib/core/resources/app_dimens.dart` |
+| Anything tappable | `ClickableWidget` / `AppButton` in `lib/presentation/widgets/` |
+| The mascot (drawing, colours, animations) | `lib/presentation/widgets/zakio_mascot/` — `.ai/rules/zakio_mascot.md` |
 | User-visible text | a key in `lib/core/resources/string_keys.dart` + the value in **every** file in `assets/translations/` |
 | Navigation | `AppRouter` (`lib/core/resources/app_routes.dart`) |
 | Dialogs, toasts | `DialogsManager` (`lib/core/managers/dialogs_managers.dart`) |
@@ -61,7 +64,10 @@ A repeated block is a bug, not a style choice.
 ## 2. No hardcoding
 
 - No magic numbers for business values (limits, counts, durations, timeouts) → `AppConstants`.
-- No raw colors (`Colors.x`, `Color(0x…)`) in widgets or screens → `AppColors` or the theme.
+- No raw colors (`Colors.x`, `Color(0x…)`) in widgets or screens → `AppColors` or the theme
+  (the mascot's own colours → `ZakioPalette`).
+- No shared design size retyped in a widget (corner radius, outline, press depth, button height,
+  touch target, screen padding) → `AppDimens`.
 - No font family typed inline → `AppFonts`.
 - No user-visible string literal → `StringKeys` + all translation files.
 - No asset path literal → `AppAssets`.

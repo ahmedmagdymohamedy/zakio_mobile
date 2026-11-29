@@ -1,17 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:zakio/core/resources/app_colors.dart';
+import 'package:zakio/core/resources/app_constants.dart';
+import 'package:zakio/core/resources/app_dimens.dart';
 
+/// The app's one tap feedback: the child stands [AppDimens.pressDepth] above
+/// a lip and sinks onto it when pressed, with a light haptic tick. Every
+/// tappable thing in the app goes through it (`.ai/rules/design_guidelines.md`).
 class ClickableWidget extends StatefulWidget {
   final Widget child;
 
   /// When null the widget is disabled: no press animation and no haptics.
   final VoidCallback? onTap;
+
+  /// The lip under the child — a darker shade of the child's own colour.
   final Color? shadowColor;
+
+  /// Must match the child's corners so the lip follows its shape.
+  final double borderRadius;
+
   const ClickableWidget({
     super.key,
     required this.child,
     required this.onTap,
     this.shadowColor,
+    this.borderRadius = AppDimens.radius,
   });
 
   @override
@@ -19,7 +32,7 @@ class ClickableWidget extends StatefulWidget {
 }
 
 class _ClickableWidgetState extends State<ClickableWidget> {
-  static const double gap = 5;
+  static const double gap = AppDimens.pressDepth;
   double offsetY = -gap;
 
   void _onTapDown(TapDownDetails details) {
@@ -53,28 +66,32 @@ class _ClickableWidgetState extends State<ClickableWidget> {
   @override
   Widget build(BuildContext context) {
     final bool isEnabled = widget.onTap != null;
-    return GestureDetector(
-      onTapDown: isEnabled ? _onTapDown : null,
-      onTapUp: isEnabled ? _onTapUp : null,
-      onTapCancel: isEnabled ? _onTapCancel : null,
-      onTap: widget.onTap,
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: Container(
-              decoration: BoxDecoration(
-                color: widget.shadowColor ?? Colors.black.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(16),
+    return Semantics(
+      button: true,
+      enabled: isEnabled,
+      child: GestureDetector(
+        onTapDown: isEnabled ? _onTapDown : null,
+        onTapUp: isEnabled ? _onTapUp : null,
+        onTapCancel: isEnabled ? _onTapCancel : null,
+        onTap: widget.onTap,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: widget.shadowColor ?? AppColors.lip,
+                  borderRadius: BorderRadius.circular(widget.borderRadius),
+                ),
               ),
             ),
-          ),
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            curve: Curves.easeOutCubic,
-            transform: Matrix4.translationValues(0, offsetY, 0),
-            child: widget.child,
-          ),
-        ],
+            AnimatedContainer(
+              duration: AppConstants.pressDuration,
+              curve: Curves.easeOutCubic,
+              transform: Matrix4.translationValues(0, offsetY, 0),
+              child: widget.child,
+            ),
+          ],
+        ),
       ),
     );
   }
