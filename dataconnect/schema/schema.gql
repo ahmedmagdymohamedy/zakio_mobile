@@ -1,0 +1,14 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Zakio's database schema — SQL Connect (Data Connect) over Cloud SQL Postgres.
+#
+# Each `@table` type is one Postgres table. Conventions:
+# - one type per business entity, named in the singular (`Child`, `Lesson`);
+# - keys: a user-owned row is keyed by `auth.uid` (`@default(expr: "auth.uid")`),
+#   anything else by `id: UUID! @default(expr: "uuidV4()")`;
+# - server-set fields use defaults (`@default(expr: "request.time")`), so clients
+#   never send them;
+# - a relation is a field of the other type (`child: Child!`), never a raw id;
+# - every change to a type that already shipped is backwards compatible.
+#
+# No tables yet.
+# ─────────────────────────────────────────────────────────────────────────────

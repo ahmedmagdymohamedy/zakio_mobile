@@ -2,7 +2,9 @@
 
 This folder is the **business backlog** for Zakio. Each subfolder is one **business
 feature** — the place where its original inputs, its user stories and acceptance criteria,
-its implementation notes and its change history live.
+its implementation notes and its change history live. A folder is created only when the owner
+starts a new feature; general work (setup, tooling, infrastructure, rules, refactors) never
+gets one.
 
 > **Working rule:** before any task, read the affected feature's three story files in full
 > (its `attachments/` only when a new user story starts or the owner points to something
@@ -38,9 +40,25 @@ Folder names are lowercase snake_case (for example `introduction`).
 | Folder | Feature | What it delivers (business view) | Status |
 |--------|---------|----------------------------------|--------|
 | `introduction` | Introduction and First-Time Onboarding | The first experience from app launch to the hand-off to sign-in: a branded splash that routes each user to the right place, and intro screens that show parents the app's educational value. | Not built yet |
+| `authentication` | Authentication | Parents create an account and sign in without a password — a phone number with a one-time code (SMS or WhatsApp), or Google / Apple — then complete their profile once. | Not built yet |
+| `parent_welcome_survey` | Parent Welcome Survey | Three quick tap-only questions right after a new account (how they found Zakio, their goal, daily play time), skippable, so the business learns how to advertise and what parents want. | Not built yet |
+| `parent_dashboard_and_children_list` | Parent Dashboard & Children List | The parent's home: plan badge, settings and notifications on top; a card per child (level, streak, freezes) that expands into skill analytics and a teacher's note, a button into the lessons, and adding another child (one child on the free plan). | Not built yet |
+| `add_new_child_process` | Add New Child & Adaptive Placement Test | Adding a child: details and avatar, accessibility needs, a quick baseline, the parent's pledge not to help, a stress-free adaptive placement test for the child, and positively framed results. | Not built yet |
+| `parent_child_mode_transition_and_security` | Parent-Child Mode Transition & Security | The safe hand-over from the parent's dashboard to the child's play space: the child stays in a locked, distraction-free space, and going back to the parent's controls needs strict authentication. | Not built yet |
+| `lessons_track` | Lessons Track (Child Home Track) | The child's learning map: a vertical, bottom-to-top path of educational levels (years / grades) and chapters (weeks), followed in order, with simple revision of past lessons. | Not built yet |
+| `lesson_activities` | Lesson activities | To confirm — the Trello card has no description yet. | Not built yet |
+| `end_lesson_actions` | End Lesson Actions & Reward Sequence | The screen after a lesson: immediate feedback and rewards delivered by a satisfying step-by-step animation, without complex data. | Not built yet |
+| `rank` | Rank (Zakio Leagues) | A weekly league of 30 players of the same rank: the weekly reset status, the track of animal tiers and the leaderboard zones — a positive, safe competition. | Not built yet |
+| `mystery_box` | Mystery Box & Loot Reveal | The shared reward reveal, triggered by rank promotions, chapter completions and daily tasks: anticipation, haptics, a multi-tap opening and tier celebrations, then back to where the child was. | Not built yet |
+| `loyalty` | Loyalty | To confirm — the Trello card has no description yet. | Not built yet |
+| `child_profile` | Child Profile | To confirm — the Trello card has no description yet. | Not built yet |
+| `shop` | Shop | To confirm — the Trello card has no description yet. | Not built yet |
+| `friends` | Friends | To confirm — the Trello card has no description yet. | Not built yet |
+| `get_premium_plan` | Get Premium Plan | To confirm — the Trello card has no description yet. | Not built yet |
+| `teachers_dashboard` | Teachers Dashboard | To confirm — the Trello card has no description yet. | Not built yet |
 | `security` | Security | Every protection for families' data, the online services and the bill. Today: genuine-app protection — only the real Zakio app on a real Android phone or iPhone can reach the online services; invisible to families. | Built — not enforced yet |
 | `monitoring` | Monitoring | Every way the team learns the app broke for a family. Today: automatic crash reporting on Android and iPhone, readable despite scrambled code. | Built |
 | `branding_and_theme` | Branding and Theme | One look on every screen built from the Zakio brand — light by default, dark with the phone — the Zakio app icon, buttons that press down with a vibration, and Zakio the mascot drawn and animated by the app (idle life, hello wave, walk, celebrate, sad). | Built — Zakio shown in the team's mascot preview only |
 | `release` | Release | One step ships each new version to Google Play internal testers and TestFlight, with scrambled code and crash-report keys sent first. | Built — 1.0.0+1 shipped to testing |
 
-Add a row here whenever a new feature folder is created.
+Add a row here whenever the owner starts a new feature and its folder is created.

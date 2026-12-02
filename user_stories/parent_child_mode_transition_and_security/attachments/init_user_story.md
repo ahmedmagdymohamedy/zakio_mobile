@@ -1,0 +1,62 @@
+### Epic 5: Parent-Child Mode Transition & Security (The Sandbox)
+
+**Description:** This epic handles the secure transition from the Parent Dashboard to the Child's Play Space. It ensures the child is locked within a safe, distraction-free environment and requires strict authentication to return to the parent's administrative controls.
+
+#### 1. User Story: The Hand-off Screen (Preparing the Session)
+
+**As a** parent tapping "Let's Develop More", **I want** to see a preparation screen before the game starts, **so that** I can set rules for the session and safely hand the device to my child.
+
+- **Acceptance Criteria (AC):**
+  - Triggered when the parent taps the CTA to start a child's session.
+  - **UI Elements:** Display a beautiful, full-screen animation (e.g., the Zakio mascot holding out a hand or preparing a backpack).
+  - **Primary Text:** "Ready for an adventure! Please hand the device to [Child's Name]."
+  - **Session Timer (Suggestion 2):** Display a dropdown or slider allowing the parent to set a time limit (e.g., 15 mins, 30 mins, Unlimited). Default is Unlimited.
+  - **Action Button:** A massive, child-friendly "START" button.
+  - **Security Lock Tutorial (Suggestion 1):** Below the start button, display a small link: _"How to lock your phone to this app?"_. Tapping it opens a bottom sheet with quick instructions on enabling iOS Guided Access or Android Screen Pinning.
+
+#### 2. User Story: The Child Sandbox Environment (Restricted Navigation)
+
+**As a** child playing in the app, **I want** to only see my game map, profile, and rankings, **so that** I don't get distracted by complicated parent settings.
+
+- **Acceptance Criteria (AC):**
+  - Once the "START" button is pressed, the app enters "Child Mode".
+  - **Bottom Navigation Bar (Child Only):** A new, playful bottom navigation bar appears specifically for the child. It contains ONLY:
+    - **Home** (The main lesson map/track).
+    - **Play Center** (some practice gaming).
+    - **My Room / Profile** (Where they see their avatar and collected items).
+    - **Rankings** (Leaderboard).
+  - There is absolutely NO access to Parent Settings, Subscription plans, or other children's profiles from these tabs.
+
+#### 3. User Story: The "Exit to Parent" Gatekeeper Screen
+
+**As a** system, **I want** to require a secure PIN when someone attempts to leave the Child Mode, **so that** the child cannot accidentally or intentionally access the Parent Dashboard.
+
+- **Acceptance Criteria (AC):**
+  - **Trigger:** Display a subtle, locked icon (e.g., a padlock or a "Parents" icon) in the top corner of the Child Sandbox.
+  - When tapped, transition to a strictly formatted PIN-pad screen.
+  - **UI Restraints:** The screen must look very "boring" and corporate, removing all child-friendly animations to discourage the child from playing with it.
+  - **Authentication:** The parent must enter the 4-digit Parent PIN (configured during onboarding or in settings).
+  - **Biometric Support (Suggestion 3):** Automatically prompt Face ID / Touch ID when this screen opens for a frictionless parent experience.
+  - **Success:** Route to the Parent Dashboard.
+  - **Failure:** Vibrate the phone and shake the PIN dots. After 3 failed attempts, freeze the pad for 30 seconds.
+
+#### 4. User Story: Smart Background Resume (Suggestion 5)
+
+**As a** parent, **I want** the app to remember it is in "Child Mode" even if the app is minimized or the phone is locked, **so that** my child cannot bypass the security just by closing and reopening the app.
+
+- **Acceptance Criteria (AC):**
+  - If the app goes to the background (OS level) while in Child Mode, save the session state locally.
+  - When the app is brought back to the foreground (resumed), it MUST launch directly back into the Child Sandbox.
+  - If the app is completely force-closed (killed from RAM) and reopened, it must prompt the user with the Parent PIN screen immediately before showing any dashboard, OR automatically open to the last active child's profile if a session was ongoing.
+
+#### 5. User Story: Time's Up Screen (Session Limit Reached)
+
+**As a** parent, **I want** the app to gracefully stop my child from playing when their daily time limit is reached, **so that** I don't have to be the "bad guy" telling them to stop.
+
+- **Acceptance Criteria (AC):**
+  - Triggered when the timer set in the Hand-off Screen reaches zero.
+  - **UI Elements:** The current lesson finishes gracefully (do not cut them off mid-sentence). After the lesson ends, display a full-screen graphic of the Zakio mascot sleeping in a bed.
+  - **Text:** "Great job today! Zakio needs to rest his brain now. See you tomorrow!"
+  - The child cannot bypass this screen.
+  - The only available action is the "Parents Only" padlock icon in the corner, which requires the PIN to unlock the app or extend the time.
+

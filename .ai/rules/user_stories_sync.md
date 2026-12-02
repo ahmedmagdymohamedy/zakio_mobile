@@ -21,6 +21,30 @@ files is defined in `.ai/templates/user_story_files.md` — follow it whenever y
 
 ---
 
+## A user story is for a business feature — never for general work
+
+> Source: the owner (2026-12-03).
+
+- **A folder under `user_stories/` is one business feature:** something a parent or a child
+  sees, does or gets in the app — the introduction, a lesson, a child's profile, rewards. The
+  owner starts it, usually by bringing its inputs in `attachments/` or by saying it is a new
+  feature.
+- **General work never gets a user story** — no new folder, no README row, no story files:
+  - project setup and scaffolding (Firebase, Cloud Functions, SQL Connect, packages, entry
+    points);
+  - build, release and store tooling, scripts, CI;
+  - monitoring, logging, crash reporting, app protection, signing;
+  - the rules, READMEs and other docs;
+  - refactors, renames, formatting, upgrades.
+- **General work that changes an existing feature** — what a parent or child sees, taps, waits
+  for or is routed to — updates that feature's files as usual (AFTER, below). Otherwise it
+  touches no story file at all.
+- **Never create a feature folder on your own.** Create one only when the owner starts a new
+  feature. If the work looks like a new feature but the owner did not say so, ask — never
+  create one "just in case" or to have somewhere to log general work.
+
+---
+
 ## The folder and who owns what
 
 ```
@@ -35,7 +59,7 @@ user_stories/
 
 | Path | Owner | What the agent may do |
 |------|-------|------------------------|
-| `business.md`, `technical.md`, `backlog.md` | Agent | Read before every task; write after every task. The owner never edits them, and you never ask the owner to. |
+| `business.md`, `technical.md`, `backlog.md` | Agent | Read before every task that touches the feature; write after it. The owner never edits them, and you never ask the owner to. |
 | `attachments/**` | Owner | **Read only, and only when starting a new user story or when the owner points to something new** (see BEFORE, step 5). Never create, edit, rename, move, reformat or delete anything inside — not to fix a typo, not to "bring it up to date" after a decision. The only exception is when the owner, in the current task, explicitly asks you to write there. |
 | `README.md` | Agent | Add or update a feature's row when a feature is added, renamed, or its one-line description changes. |
 
@@ -53,9 +77,12 @@ Do all of this before writing code, a plan, or an answer. Reading only the READM
 reading the story.
 
 1. **Identify every feature the task touches.** If it touches more than one, all of them are in
-   scope — read each one.
-2. **Open `user_stories/README.md`** to find the folder(s). If no folder fits, ask the owner
-   whether this is a new feature or which feature it belongs to. Do not guess.
+   scope — read each one. General work may touch none — then this rule has nothing more to
+   do for it.
+2. **Open `user_stories/README.md`** to find the folder(s). If no folder fits:
+   - general work → no user story (see above);
+   - a new business feature → a folder only if the owner started it;
+   - unsure → ask the owner. Do not guess, and never create a folder to fit the work.
 3. **Read `business.md`, `technical.md` and `backlog.md` in full — on EVERY task.** They are
    the source of truth for the feature as it is now. The backlog holds the recent decisions
    and the deviations from the original inputs.
@@ -112,7 +139,8 @@ Run these as the last required steps, before you tell the owner the work is comp
    technical limit forced it): `business.md` / `technical.md` describe what was built, and the
    `backlog.md` line states what differs from the attachment and why. The attachment stays
    exactly as it is.
-5. **A brand-new feature:** create `user_stories/<feature>/` with the three files (folder name
+5. **A brand-new feature — only one the owner started** (never for general work): create
+   `user_stories/<feature>/` with the three files (folder name
    in lowercase snake_case, like `introduction`) and add its row to `user_stories/README.md`.
    Do **not** create `attachments/` — that folder is the owner's to add when they have inputs.
    Anything the owner gave you in chat goes into `business.md`, not into attachments.
@@ -124,6 +152,9 @@ Run these as the last required steps, before you tell the owner the work is comp
 
 ## Never
 
+- Never create a story folder, a README row or story files for general work (setup, tooling,
+  infrastructure, monitoring, security setup, rules, refactors) — only for a business feature
+  the owner started.
 - Never edit anything inside `attachments/` unless the owner explicitly asks in that task.
 - Never ask the owner to update `business.md`, `technical.md`, `backlog.md` or the README —
   keeping them in sync is your job.
@@ -145,6 +176,8 @@ backlog line is cheap, and a missing one is the failure this rule exists to prev
 
 ## Self-check before saying "done"
 
+- Did I create a story folder? → Only if the owner started a new business feature. General
+  work never gets one.
 - Did I read `business.md`, `technical.md` and `backlog.md` in full for **every** touched
   feature before starting?
 - Was this a new user story, or did the owner point to something new? → Did I read every

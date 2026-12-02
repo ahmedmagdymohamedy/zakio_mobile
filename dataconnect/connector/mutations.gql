@@ -1,0 +1,5 @@
+# Mutations — write operations the app may call. Same `@auth` rules as the
+# queries; set ownership from `auth.uid` on the server (e.g. `id_expr:
+# "auth.uid"`), never from a client argument.
+#
+# No mutations yet.

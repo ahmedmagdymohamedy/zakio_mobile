@@ -1,0 +1,10 @@
+# The app's connector: the queries and mutations clients may call.
+#
+# When the first query or mutation is added, generate the app's typed Dart SDK
+# from here (it needs the `firebase_data_connect` package — the owner's yes):
+#   generate:
+#     dartSdk:
+#       package: "zakio_dataconnect"
+#       outputDir: "../../lib/generated/dataconnect"
+# The app then reaches it only through lib/data/firebase/managers/sql_connect_manager.dart.
+connectorId: "default"

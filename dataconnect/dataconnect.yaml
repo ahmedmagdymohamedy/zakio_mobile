@@ -1,0 +1,30 @@
+specVersion: "v1"
+
+# Zakio's SQL Connect (Data Connect) service: a GraphQL schema over Postgres.
+#
+# NOT STARTED, ON PURPOSE. The Cloud SQL instance below does not exist yet,
+# and Cloud SQL is billed for every hour it runs once created. Until the owner
+# decides to start it:
+# - develop against the local emulator only:
+#   `firebase emulators:start --only dataconnect`;
+# - `firebase deploy` is blocked for SQL Connect by the predeploy guard in
+#   firebase.json (deploying would create the instance);
+# - never run `firebase init dataconnect` or `firebase dataconnect:sql:*` —
+#   they reach Cloud SQL directly, past that guard.
+#
+# The names below (service, instance, database) are the planned ones — confirm
+# them before the first deploy. The service identity is mirrored in
+# functions/src/config.ts (SQL_CONNECT).
+serviceId: "zakio-2e280-service"
+location: "europe-west1"
+
+schema:
+  source: "./schema"
+  datasource:
+    postgresql:
+      database: "zakio"
+      cloudSql:
+        instanceId: "zakio-2e280-instance"
+
+connectorDirs:
+  - "./connector"

@@ -1,0 +1,7 @@
+# Queries — read operations the app may call. Each one declares who can call
+# it with `@auth(level: ...)`: USER (signed in) by default, NO_ACCESS for
+# operations only Cloud Functions run (through the Admin SDK), PUBLIC only
+# with an `insecureReason`. Filter by `auth.uid` so a user reads only their
+# own rows, and always `limit` lists.
+#
+# No queries yet.

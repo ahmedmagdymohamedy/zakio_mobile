@@ -1,1 +1,77 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"zakio-2e280","appId":"1:1088704205561:android:d7e5de9efca98523970828","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"zakio-2e280","appId":"1:1088704205561:ios:7f7ca4ee521f5b06970828","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"macos":{"default":{"projectId":"zakio-2e280","appId":"1:1088704205561:ios:7f7ca4ee521f5b06970828","uploadDebugSymbols":false,"fileOutput":"macos/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"zakio-2e280","configurations":{"android":"1:1088704205561:android:d7e5de9efca98523970828","ios":"1:1088704205561:ios:7f7ca4ee521f5b06970828","macos":"1:1088704205561:ios:7f7ca4ee521f5b06970828","web":"1:1088704205561:web:9bd67d1298eeb2ea970828","windows":"1:1088704205561:web:4f547aef7e7772ee970828"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "zakio-2e280",
+          "appId": "1:1088704205561:android:d7e5de9efca98523970828",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "zakio-2e280",
+          "appId": "1:1088704205561:ios:7f7ca4ee521f5b06970828",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "macos": {
+        "default": {
+          "projectId": "zakio-2e280",
+          "appId": "1:1088704205561:ios:7f7ca4ee521f5b06970828",
+          "uploadDebugSymbols": false,
+          "fileOutput": "macos/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "zakio-2e280",
+          "configurations": {
+            "android": "1:1088704205561:android:d7e5de9efca98523970828",
+            "ios": "1:1088704205561:ios:7f7ca4ee521f5b06970828",
+            "macos": "1:1088704205561:ios:7f7ca4ee521f5b06970828",
+            "web": "1:1088704205561:web:9bd67d1298eeb2ea970828",
+            "windows": "1:1088704205561:web:4f547aef7e7772ee970828"
+          }
+        }
+      }
+    }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run lint",
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
+  ],
+  "dataconnect": {
+    "source": "dataconnect",
+    "predeploy": [
+      "echo 'Blocked: SQL Connect is not started. Deploying it creates the billed Cloud SQL instance. Use the emulator, and remove this predeploy guard from firebase.json only when the owner decides to start it.' >&2 && exit 1"
+    ]
+  },
+  "emulators": {
+    "functions": {
+      "port": 5001
+    },
+    "dataconnect": {
+      "port": 9399
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    },
+    "singleProjectMode": true
+  }
+}

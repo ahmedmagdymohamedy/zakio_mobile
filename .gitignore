@@ -58,3 +58,7 @@ app.*.map.json
 # (android/key.properties, the keystore).
 /android/play-service-account.json
 /android/*service-account*.json
+
+# Firebase CLI and emulators (local state, never committed)
+/.firebase/
+/dataconnect/.dataconnect/

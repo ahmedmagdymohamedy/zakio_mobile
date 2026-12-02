@@ -1,0 +1,11 @@
+# Built JavaScript
+lib/
+
+# Dependencies
+node_modules/
+
+# Local-only config and secrets (never committed)
+*.local
+.env
+.env.*
+.runtimeconfig.json
