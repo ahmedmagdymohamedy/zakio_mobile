@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zakio/core/resources/app_colors.dart';
+import 'package:zakio/app/app_theme.dart';
 import 'package:zakio/presentation/widgets/zakio_mascot/drawing/zakio_metrics.dart';
 import 'package:zakio/presentation/widgets/zakio_mascot/drawing/zakio_renderer.dart';
 import 'package:zakio/presentation/widgets/zakio_mascot/engine/zakio_pose.dart';
@@ -25,7 +25,9 @@ import 'package:zakio/presentation/widgets/zakio_mascot/zakio_mascot.dart';
 /// frame — one big frame of MOVE at AT seconds (CELL px wide, default 480).
 /// eyes  — the lids: half shut, nearly shut, shut, a wink, a happy squint.
 /// ALSO=move@s (film / frame) also plays a one-shot s seconds in — on top of a walk.
+/// THEME=dark renders on the dark theme's background (default: light).
 final String? _out = Platform.environment['REVIEW_OUT'];
+final AppThemeColors _stage = Platform.environment['THEME'] == 'dark' ? AppThemeColors.dark : AppThemeColors.light;
 final String _mode = Platform.environment['MODE'] ?? 'still';
 final String _move = Platform.environment['MOVE'] ?? 'wave';
 final double _every = double.tryParse(Platform.environment['EVERY'] ?? '') ?? 0.1;
@@ -47,7 +49,7 @@ void _step(ZakioController controller, double t, double dt) {
 Future<void> _save(String name, Size size, void Function(Canvas canvas) draw) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
-  canvas.drawRect(Offset.zero & size, Paint()..color = AppColors.background);
+  canvas.drawRect(Offset.zero & size, Paint()..color = _stage.background);
   draw(canvas);
   final image = await recorder.endRecording().toImage(size.width.ceil(), size.height.ceil());
   final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
@@ -92,7 +94,7 @@ void main() {
     if (_mode == 'still') {
       final cell = _cell ?? 480;
       final pose = ZakioPose();
-      await _grid('still', 1, 1, cell, (canvas, _, size) => renderer.paint(canvas, size, pose));
+      await _grid('still', 1, 1, cell, (canvas, _, size) => renderer.paint(canvas, size, pose, floorShadow: _stage.mascotShadow, glow: _stage.mascotGlow));
       return;
     }
 
@@ -100,7 +102,7 @@ void main() {
       final cell = _cell ?? 220;
       await _grid('turns', 7, 7, cell, (canvas, i, size) {
         final pose = ZakioPose()..turn = i * 15 * math.pi / 180;
-        renderer.paint(canvas, size, pose);
+        renderer.paint(canvas, size, pose, floorShadow: _stage.mascotShadow, glow: _stage.mascotGlow);
       });
       return;
     }
@@ -123,7 +125,7 @@ void main() {
       await _grid('eyes', faces.length, faces.length, cell, (canvas, i, size) {
         final pose = ZakioPose();
         faces[i](pose.face);
-        renderer.paint(canvas, size, pose);
+        renderer.paint(canvas, size, pose, floorShadow: _stage.mascotShadow, glow: _stage.mascotGlow);
       });
       return;
     }
@@ -136,7 +138,7 @@ void main() {
       for (var t = 0.0; t < _at; t += dt) {
         _step(controller, t, dt);
       }
-      await _grid('frame_${_move}_$_at', 1, 1, _cell ?? 480, (canvas, _, size) => renderer.paint(canvas, size, controller.pose, effects: controller));
+      await _grid('frame_${_move}_$_at', 1, 1, _cell ?? 480, (canvas, _, size) => renderer.paint(canvas, size, controller.pose, effects: controller, floorShadow: _stage.mascotShadow, glow: _stage.mascotGlow));
       return;
     }
     final frames = <ZakioPose>[];
@@ -152,7 +154,7 @@ void main() {
         frames.add(pose);
         final recorder = ui.PictureRecorder();
         final cellSize = Size(_cell ?? 160, (_cell ?? 160) * ZakioMetrics.aspect);
-        renderer.paint(Canvas(recorder), cellSize, pose, effects: controller);
+        renderer.paint(Canvas(recorder), cellSize, pose, effects: controller, floorShadow: _stage.mascotShadow, glow: _stage.mascotGlow);
         final picture = recorder.endRecording();
         effects.add((canvas, _) => canvas.drawPicture(picture));
         next += _every;

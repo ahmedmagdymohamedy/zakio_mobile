@@ -1,8 +1,8 @@
 # Branding and Theme
-_One calm dark look for the whole app built from the Zakio brand — with Zakio, the brand's companion, alive on screen._
+_One look for the whole app built from the Zakio brand — light by default, dark when the phone is — with Zakio, the brand's companion, alive on screen and on the app icon._
 
 ## Overview
-The Zakio brand (a friendly purple companion character, round bold letters, a palette of purple, lavender, cream, coral, gold and blue) becomes the look of the app. The app has one smooth dark theme, easy on children's eyes, and every tap answers with a visible press and a small vibration, so children always know their tap worked. Zakio himself appears as a living character the app draws on its own: he breathes, blinks, waves hello, walks, celebrates and can be (briefly) sad — and new animations can be added one by one over time without changing how he works.
+The Zakio brand (a friendly purple companion character, round bold letters, a palette of purple, lavender, cream, coral, gold and blue) becomes the look of the app. The app has a warm light look on the brand cream by default and a calm dark look when the phone is in dark mode, both decided in one place, and every tap answers with a visible press and a small vibration, so children always know their tap worked. Zakio himself appears as a living character the app draws on its own: he breathes, blinks, waves hello, walks, celebrates and can be (briefly) sad — and new animations can be added one by one over time without changing how he works.
 
 ## Who it's for
 - **Children (3–6, later up to 12)** — they meet Zakio and tap the big buttons.
@@ -11,12 +11,13 @@ The Zakio brand (a friendly purple companion character, round bold letters, a pa
 
 ## User stories
 
-### US-01: One smooth dark look everywhere
-**As a** parent or child, **I want** every screen to share one calm dark look, **so that** the app feels like one friendly product and is easy on the eyes.
+### US-01: One look everywhere, light or dark
+**As a** parent or child, **I want** every screen to share one friendly look that follows my phone's light or dark setting, **so that** the app feels like one product and is easy on the eyes.
 **Acceptance criteria:**
-- Every screen, dialog, sheet and message uses the dark background and its layered dark surfaces; there is no light mode and no white screen anywhere.
-- Opening the app shows the dark background from the first instant — no white flash on Android, iPhone or the web page.
-- The phone's status bar and navigation bar icons are light on every screen.
+- By default every screen, dialog, sheet and message is light: the brand cream with white cards. When the phone is in dark mode, the whole app is dark instead, with the same layout and meanings.
+- Opening the app shows the right background from the first instant — cream, or the night colour in dark mode — on Android, iPhone and the web page; no flash of the other one.
+- The phone's status bar and navigation bar icons always read on the background.
+- The look is changed in one place only, so every screen always matches.
 - Colours come from the brand guideline and keep one meaning everywhere: purple for the main action, gold for rewards, coral for mistakes, blue for hints, lavender for links. A green for "correct" is in place but is not in the brand guideline (to confirm).
 - Text stays readable on its background, in Arabic and in English.
 
@@ -24,7 +25,7 @@ The Zakio brand (a friendly purple companion character, round bold letters, a pa
 **As a** child or parent, **I want** every button to visibly press down and give a small vibration, **so that** I always know my tap worked.
 **Acceptance criteria:**
 - A button stands on a darker "lip" and sinks onto it when pressed, with a light vibration on press and on release.
-- The main button of a screen is purple standing on the brand's dark purple; the quiet second button is a dark outlined key.
+- The main button of a screen is purple standing on the brand's dark purple; the quiet second button is an outlined key in the background's colours.
 - A button that can't be pressed yet looks greyed out and does nothing; a button that is working shows a spinner and ignores more taps.
 - The splash screen's "Get Started" button uses this look.
 
@@ -33,7 +34,7 @@ The Zakio brand (a friendly purple companion character, round bold letters, a pa
 **Acceptance criteria:**
 - Zakio looks like the brand character: purple hood with a lighter rim, white face, two antennae with round tips, big blue-violet eyes, a gentle smile, soft cheeks, the "Z" badge on his chest, the logo's round flipper arms and tall round legs — with a bigger face and bigger eyes than the logo, to look even cuter.
 - At rest he breathes, sways a little, his antennae bob, he blinks (now and then twice) and glances around; he looks slightly down — at the child.
-- He reads clearly on the dark background (a soft glow behind him) and at small sizes, down to an avatar.
+- He reads clearly on the light and the dark background (a soft floor shadow, and a soft glow behind him at night) and at small sizes, down to an avatar.
 - When the phone asks for reduced motion, he stays calm: he only blinks and plays the animations he is asked to.
 
 ### US-04: Zakio says hello
@@ -68,8 +69,15 @@ The Zakio brand (a friendly purple companion character, round bold letters, a pa
 - After a moment he takes a breath, stands back up and returns to his resting pose; the cloud drifts away — about 4.4 seconds in all. Sadness never lasts.
 - If he is walking, he stops and turns to the child first, then walks on afterwards.
 
+### US-08: The app icon is Zakio
+**As a** parent, **I want** to recognise Zakio's icon on my phone, **so that** I (and my child) find the app at a glance.
+**Acceptance criteria:**
+- The icon on Android and iPhone (and the web page's icon) is Zakio's head from the brand logo on the brand cream.
+- On Android phones that cut icons into circles or other shapes, the whole head, antennae included, stays visible.
+
 ## Business rules & constraints
-- **Dark only** — no light theme and no theme switch.
+- **Light by default, dark with the phone:** the app follows the phone's light / dark setting; there is no in-app switch yet. The look (both modes) is decided in one place only.
+- **App icon:** Zakio's head from the brand logo on the brand cream, as in the brand presentation's app-icon mockup.
 - **After the child gate** (the moment the parent hands the phone to the child) the experience must be **very smooth and direct for children**: one clear action per screen, big targets, little reading, instant feedback on every tap, kind reactions to mistakes, nothing scary, and no way out to parent-only places without the parent. The child gate itself is not built yet.
 - Zakio's look always comes from the brand logo. The "other states" sheet gives ideas of moods and props, not his look (its cyan antenna tips and gold badge ring are not used); the owner tried its cartoon look and chose the logo look.
 - Zakio is always drawn by the app — never sprite sheets, image frames or videos — so he stays sharp at any size, light on the phone, and new animations can be added one at a time.

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:zakio/core/resources/app_dimens.dart';
 import 'package:zakio/presentation/widgets/app_button.dart';
-import 'package:zakio/presentation/widgets/app_button_colors.dart';
 import 'package:zakio/presentation/widgets/zakio_mascot/drawing/zakio_metrics.dart';
 import 'package:zakio/presentation/widgets/zakio_mascot/zakio_mascot.dart';
 
@@ -193,7 +192,7 @@ class _LabButton extends StatelessWidget {
       onTap: onTap,
       width: 150,
       height: 48,
-      colors: isOn ? AppButtonColors.primary : AppButtonColors.secondary,
+      style: isOn ? AppButtonStyle.primary : AppButtonStyle.secondary,
     );
   }
 }

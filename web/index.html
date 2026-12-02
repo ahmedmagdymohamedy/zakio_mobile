@@ -31,8 +31,14 @@
 
   <title>zakio</title>
   <link rel="manifest" href="manifest.json">
+  <!-- The app's background before Flutter paints: light, or dark when the
+       browser is (the same colours as AppTheme). -->
+  <style>
+    body { margin: 0; background-color: #FFF9EF; }
+    @media (prefers-color-scheme: dark) { body { background-color: #14172A; } }
+  </style>
 </head>
-<body style="background-color: #14172A; margin: 0;">
+<body>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

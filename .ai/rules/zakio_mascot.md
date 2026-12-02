@@ -43,7 +43,9 @@ trigger: always_on
   (`hoodShade`, toward the brand purple — never grey or black) and one light. Same-colour
   parts are told apart by that shade (a far limb in the far tone, a near limb's hard shadow on
   the body), never by an outline.
-- Colours only from `ZakioPalette`. No text or letters drawn except the badge's Z.
+- Colours only from `ZakioPalette`. No text or letters drawn except the badge's Z. What depends
+  on the background he stands on — his floor shadow and back-glow — comes from the theme
+  (`AppThemeColors.mascotShadow` / `mascotGlow`), so he fits the light and the dark theme.
 - He must read small: check 40, 64 and 96 px wide.
 
 ## 2. The engine — `lib/presentation/widgets/zakio_mascot/`
@@ -118,7 +120,8 @@ The one entry point is `zakio_mascot.dart`:
 - **Tests:** `test/presentation/widgets/zakio_mascot/zakio_mascot_test.dart` — every move in
   `ZakioMoves.all` must start and end at rest (one-shots) or repeat every cycle (loops).
 - **Review renders** (look at them; never commit them):
-  `REVIEW_OUT=<scratch dir> MODE=still|turns|film|frame MOVE=<name> flutter test test/dev/zakio_mascot_review_test.dart`.
+  `REVIEW_OUT=<scratch dir> MODE=still|turns|film|frame MOVE=<name> [THEME=dark] flutter test test/dev/zakio_mascot_review_test.dart`
+  — check him on the light (default) and the dark background.
 - **On a phone:** `flutter run -t lib/mascot_lab_main.dart` — every move, walking across the
   screen, slow motion, small sizes.
 

@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:zakio/app/app_theme.dart';
+import 'package:zakio/core/extensions/build_context_ext.dart';
 import 'package:zakio/core/resources/app_dimens.dart';
 import 'package:zakio/core/resources/app_fonts.dart';
-import 'package:zakio/presentation/widgets/app_button_colors.dart';
 import 'package:zakio/presentation/widgets/clickable_widget.dart';
+
+/// What a button means; its colours come from the theme (`AppThemeColors`).
+enum AppButtonStyle {
+  /// The main action of a screen: purple on the brand purple's lip.
+  primary,
+
+  /// The quiet second action (cancel, back, later): an outlined key.
+  secondary,
+}
 
 /// The app's one button: a chunky 3D key built on [ClickableWidget] that sinks
 /// onto its lip with a haptic tick when pressed.
@@ -11,7 +21,7 @@ import 'package:zakio/presentation/widgets/clickable_widget.dart';
 class AppButton extends StatelessWidget {
   final String text;
   final VoidCallback? onTap;
-  final AppButtonColors colors;
+  final AppButtonStyle style;
   final double height;
   final double width;
   final bool isLoading;
@@ -20,7 +30,7 @@ class AppButton extends StatelessWidget {
     super.key,
     required this.text,
     required this.onTap,
-    this.colors = AppButtonColors.primary,
+    this.style = AppButtonStyle.primary,
     this.height = AppDimens.buttonHeight,
     this.width = double.infinity,
     this.isLoading = false,
@@ -28,7 +38,7 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppButtonColors look = onTap == null ? AppButtonColors.disabled : colors;
+    final _ButtonLook look = _ButtonLook.of(context.appColors, onTap == null ? null : style);
     final Color? border = look.border;
 
     return ClickableWidget(
@@ -63,4 +73,21 @@ class AppButton extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A button's colours for one [AppButtonStyle] (null = disabled), taken
+/// from the theme.
+class _ButtonLook {
+  const _ButtonLook(this.face, this.lip, this.label, [this.border]);
+
+  final Color face;
+  final Color lip;
+  final Color label;
+  final Color? border;
+
+  factory _ButtonLook.of(AppThemeColors c, AppButtonStyle? style) => switch (style) {
+    AppButtonStyle.primary => _ButtonLook(c.primaryFace, c.primaryLip, c.onPrimary),
+    AppButtonStyle.secondary => _ButtonLook(c.secondaryFace, c.secondaryLip, c.onSecondary, c.secondaryBorder),
+    null => _ButtonLook(c.disabledFace, c.disabledLip, c.onDisabled),
+  };
 }

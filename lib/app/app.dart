@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:zakio/app/app_theme.dart';
-import 'package:zakio/core/flavors/flavors_config.dart';
 import 'package:zakio/presentation/general_cubit/app_data_cubit/app_data_cubit.dart';
 import 'package:zakio/presentation/pages/splash/view/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -36,11 +35,14 @@ class MyApp extends StatelessWidget {
         supportedLocales: context.supportedLocales,
         locale: context.locale,
         title: "Zakio",
-        debugShowCheckedModeBanner: FlavorsConfig.instance.isTest,
-        theme: getAppTheme(context),
-        // Dark-only app: light system-bar icons on every screen, app bar or not.
+        // The whole look comes from AppTheme: light by default, dark when the
+        // phone is in dark mode.
+        theme: AppTheme.light(context),
+        darkTheme: AppTheme.dark(context),
+        themeMode: AppTheme.mode,
+        // System-bar icons that read on the current theme, app bar or not.
         builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
-          value: appSystemUiOverlayStyle,
+          value: AppTheme.systemUiOverlayStyle(Theme.of(context).brightness),
           child: child ?? const SizedBox.shrink(),
         ),
         home: const SplashScreen(),

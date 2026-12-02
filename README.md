@@ -1,34 +1,26 @@
-# zee
+# Zakio
 
-## App Icon Generate
-dart run flutter_launcher_icons -f flutter_launcher_icons.yaml
+## Run
 
-## Backend
-Firebase (see `lib/firebase_options.dart`, regenerate with `flutterfire configure`).
+```sh
+flutter run                               # the app
+flutter run -t lib/mascot_lab_main.dart   # the mascot preview (developers only)
+```
 
-## Fonts
-Cairo (Arabic + Latin, SIL OFL 1.1) in `assets/fonts/cairo/`, declared in `pubspec.yaml`
-and used through `lib/core/resources/app_fonts.dart`.
+## Build
 
-## for build 
-dart run build_runner build --delete-conflicting-outputs
+```sh
+flutter build apk --release         # Android APK
+flutter build appbundle --release   # Android App Bundle (Google Play)
+flutter build ipa --release         # iOS (App Store)
+```
 
-## Create easy_localization auto-generated classes
-flutter pub run easy_localization:generate -S ./assets/translations -f keys -o locale_keys.g.dart
+## Deploy to the stores
 
-# App Environments:
+```sh
+./scripts/deploy_stores.sh --check   # preflight only — builds and uploads nothing
+./scripts/deploy_stores.sh           # Google Play internal testing + TestFlight
+```
 
-## dev Environment
-build:
-    flutter build apk -t lib/dev_main.dart
-    flutter build ios -t lib/dev_main.dart
-run:
-    flutter run -t lib/dev_main.dart
-
-## live Environment
-build:
-    flutter build apk -t lib/live_main.dart
-    flutter build aab -t lib/live_main.dart
-    flutter build ios -t lib/live_main.dart
-run:
-    flutter run -t lib/live_main.dart
+Raise `version:` in `pubspec.yaml` first — a store never accepts the same build number twice.
+Details: `scripts/README_release.md`.

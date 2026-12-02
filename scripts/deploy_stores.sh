@@ -7,7 +7,7 @@
 # Each platform is built and shipped before the next one starts:
 #   AAB → Play  →  IPA → TestFlight
 #
-# Both builds use the LIVE entrypoint (lib/live_main.dart), never the dev flavor.
+# Both builds use the app's one entrypoint, lib/main.dart (there are no flavors).
 #
 # The version is NEVER modified by this script. Both stores permanently burn a
 # build number once it is uploaded, so bumping it is a deliberate decision you
@@ -40,7 +40,7 @@ source "$ROOT/scripts/release/crashlytics_symbols.sh"
 # shellcheck source=release/play_upload.sh
 source "$ROOT/scripts/release/play_upload.sh"
 
-TARGET="lib/live_main.dart"
+TARGET="lib/main.dart"
 APP_NAME="Zakio - Kids Brain Games"
 
 # ---------------------------------------------------------------- options ---
@@ -56,7 +56,7 @@ usage() {
 Usage: ./scripts/deploy_stores.sh [options]
 
 Builds and ships one platform at a time: AAB → Play, then IPA → TestFlight.
-Always builds -t lib/live_main.dart. The version is never changed — bump it
+Always builds -t lib/main.dart. The version is never changed — bump it
 yourself in pubspec.yaml beforehand.
 
 Preflight always runs first and gates the whole run: any failed check stops
@@ -181,6 +181,18 @@ if (( DO_IOS )); then
     # Matches the archive's dSYM to this version's kept symbols by UUID.
     xcrun --find dwarfdump >/dev/null 2>&1 || { IOS_OK=0; fail \
       "xcrun dwarfdump is unavailable — reinstall the Xcode command-line tools."; }
+    # Apple (ITMS-90725): from April 2027 uploads must be built with the iOS 27
+    # SDK (Xcode 27+). Warn until then, refuse from then on.
+    IOS_SDK=$(xcrun --sdk iphoneos --show-sdk-version 2>/dev/null || true)
+    if [[ -n "$IOS_SDK" && "${IOS_SDK%%.*}" -lt 27 ]]; then
+      if [[ "$(date +%Y%m%d)" -ge 20270401 ]]; then
+        IOS_OK=0
+        fail "This Xcode builds with the iOS $IOS_SDK SDK; App Store Connect now requires iOS 27+.
+     Install Xcode 27 or later from the App Store, then re-run."
+      else
+        warn "Building with the iOS $IOS_SDK SDK — from April 2027 Apple requires Xcode 27+ (ITMS-90725)."
+      fi
+    fi
   else
     IOS_OK=0
   fi

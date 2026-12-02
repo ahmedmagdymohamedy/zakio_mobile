@@ -15,7 +15,7 @@ It ships one platform at a time:
 5. Send its dSYMs to Crashlytics.
 6. Upload it to **TestFlight**.
 
-Both builds use `-t lib/live_main.dart`, never the dev flavor. If the iOS half fails, the Android release has already landed — fix it and re-run with `--ios-only`.
+Both builds use `lib/main.dart`, the app's one entrypoint. If the iOS half fails, the Android release has already landed — fix it and re-run with `--ios-only`.
 
 ```
 --android-only     --ios-only     --check

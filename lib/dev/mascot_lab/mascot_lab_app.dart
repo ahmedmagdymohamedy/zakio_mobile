@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:zakio/app/app_theme.dart';
 import 'package:zakio/dev/mascot_lab/mascot_lab_screen.dart';
 
-/// The mascot lab's app: the real dark theme, one screen.
+/// The mascot lab's app: the app's real themes (light, or dark when the
+/// phone is), one screen.
 class MascotLabApp extends StatelessWidget {
   const MascotLabApp({super.key});
 
@@ -15,7 +16,9 @@ class MascotLabApp extends StatelessWidget {
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
-      theme: getAppTheme(context),
+      theme: AppTheme.light(context),
+      darkTheme: AppTheme.dark(context),
+      themeMode: AppTheme.mode,
       home: const MascotLabScreen(),
     );
   }

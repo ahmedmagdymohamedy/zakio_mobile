@@ -8,7 +8,7 @@ It then reads the version from `pubspec.yaml` (never writes it) and drops `.dart
 
 The two phases:
 - **Android:**
-  1. `flutter build appbundle --release -t lib/live_main.dart --obfuscate --split-debug-info=build_symbols/<ver>/android`;
+  1. `flutter build appbundle --release -t lib/main.dart --obfuscate --split-debug-info=build_symbols/<ver>/android` (`lib/main.dart` is the app's only entry point — there are no flavors / environments);
   2. `firebase crashlytics:symbols:upload`;
   3. the Play Developer API (service-account JWT → edit → bundle upload → `internal` track → commit).
 - **iOS:**
@@ -68,6 +68,6 @@ The details and the setup are in `scripts/README_release.md`.
 
 ## Constraints, risks & tech debt
 - `altool` is deprecated by Apple. Switch to Transporter / `iTMSTransporter` if it disappears.
-- From April 2027, Apple requires the iOS 27 SDK (Xcode 27+); Apple warned about this on the first upload.
+- From April 2027, Apple requires the iOS 27 SDK (Xcode 27+); App Store Connect flagged 1.0.0 (1) with ITMS-90725 (built with Xcode 26.2 / iOS 26.2 SDK — a warning, the delivery was accepted). The preflight reads `xcrun --sdk iphoneos --show-sdk-version`: below 27 it warns until 2027-03-31 and fails the run from 2027-04-01. Fix: install Xcode 27+ on the build Mac.
 - Flutter warns that Gradle 8.12, AGP 8.9.1 and Kotlin 2.1.0 will soon be unsupported. Upgrading is a separate task.
 - The iOS `upload-symbols` lookup depends on Flutter's `build/ios/SourcePackages` layout.

@@ -5,6 +5,7 @@
 
 ## Changes
 
+- 2026-12-02 — The app is light by default (brand cream, white cards) and dark when the phone is in dark mode (reverses "dark only", owner). The whole look is decided only in `app_theme.dart` (`AppThemeColors`, `context.appColors`, a guard test); launch screens follow the phone on Android, iOS and web. App icon set from the brand logo (Zakio's head on cream) with `flutter_launcher_icons`.
 - 2026-11-28 — Fixed the legs in Sad and Celebrate (owner): sitting knees no longer pop in front and cut the badge — they fade in under it with an edge and soles, apart, hands resting on them; Celebrate's feet dangle below the body instead of kicking up out of sight. New leg channel `spread`.
 - 2026-11-28 — Zakio's body now follows the logo's outline exactly (flipper arms, tall round legs with the arch between them, no shadow band); face plate ×1.1 and eyes ×1.26 bigger than the logo for cuteness (owner). Added Celebrate and Sad in the logo look; one-shots pause the walk and face the child.
 - 2026-11-28 — Reverted Zakio to the logo look at the owner's request ("too bad, back to the previous version"): the cartoon redraw and its Celebrate and Sad animations are removed; the mascot rule now records that the cartoon look was tried and rejected.

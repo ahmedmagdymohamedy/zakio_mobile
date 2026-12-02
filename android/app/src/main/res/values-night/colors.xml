@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark mode: the dark theme's background, so there is no light flash. -->
+    <color name="app_background">#FF14172A</color>
+</resources>

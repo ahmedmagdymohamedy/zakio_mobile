@@ -39,7 +39,7 @@ class ZakioRenderer {
   final List<Offset> _footPoints = List.filled(14, Offset.zero);
   final ZakioFxFrame _fx = ZakioFxFrame();
 
-  static final Paint _floorShadow = Paint()..color = ZakioPalette.floorShadow;
+  static final Paint _floorShadow = Paint();
 
   // This frame's transforms, kept so a body point maps to the canvas with
   // no canvas query.
@@ -53,13 +53,15 @@ class ZakioRenderer {
   /// The design canvas fitted and centred in [size].
   static double scaleFor(Size size) => math.min(size.width / ZakioMetrics.width, size.height / ZakioMetrics.height);
 
-  void paint(Canvas canvas, Size size, ZakioPose pose, {ZakioController? effects}) {
+  /// [floorShadow] and [glow] fit Zakio to the background he stands on —
+  /// the widget takes them from the theme; a [glow] of alpha 0 means none.
+  void paint(Canvas canvas, Size size, ZakioPose pose, {ZakioController? effects, Color floorShadow = ZakioPalette.floorShadow, Color glow = ZakioPalette.glow}) {
     final scale = scaleFor(size);
     canvas.save();
     canvas.translate((size.width - ZakioMetrics.width * scale) / 2, (size.height - ZakioMetrics.height * scale) / 2);
     canvas.scale(scale);
     _solve(pose);
-    _paintFloor(canvas, pose);
+    _paintFloor(canvas, pose, floorShadow, glow);
     _paintEffects(canvas, pose, effects, front: false);
 
     canvas.save();
@@ -120,10 +122,10 @@ class ZakioRenderer {
     canvas.translate(-n.dx, -n.dy);
   }
 
-  void _paintFloor(Canvas canvas, ZakioPose pose) {
+  void _paintFloor(Canvas canvas, ZakioPose pose, Color shadow, Color glow) {
     final lift = ZakioCurves.clamp01(-pose.offsetY / 120);
     final k = 1 - lift * 0.5;
-    _floorShadow.color = ZakioPalette.floorShadow.withValues(alpha: ZakioPalette.floorShadow.a * (1 - lift * 0.6));
+    _floorShadow.color = shadow.withValues(alpha: shadow.a * (1 - lift * 0.6));
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(ZakioMetrics.centerX + pose.offsetX * 0.8, ZakioMetrics.ground + 1),
@@ -132,8 +134,8 @@ class ZakioRenderer {
       ),
       _floorShadow,
     );
-    // A soft back-light so the purple reads on the dark background.
-    ZakioFx.softLight(canvas, ZakioPalette.glow, Offset(ZakioMetrics.centerX + pose.offsetX, 150 + pose.offsetY), 132, 150, 0.1);
+    // A soft back-light so the purple reads on a dark background.
+    ZakioFx.softLight(canvas, glow.withValues(alpha: 1), Offset(ZakioMetrics.centerX + pose.offsetX, 150 + pose.offsetY), 132, 150, glow.a);
   }
 
   void _paintEffects(Canvas canvas, ZakioPose pose, ZakioController? effects, {required bool front}) {

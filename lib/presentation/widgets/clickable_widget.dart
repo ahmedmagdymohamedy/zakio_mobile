@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:zakio/core/resources/app_colors.dart';
 import 'package:zakio/core/resources/app_constants.dart';
+import 'package:zakio/core/extensions/build_context_ext.dart';
 import 'package:zakio/core/resources/app_dimens.dart';
 
 /// The app's one tap feedback: the child stands [AppDimens.pressDepth] above
@@ -14,6 +14,7 @@ class ClickableWidget extends StatefulWidget {
   final VoidCallback? onTap;
 
   /// The lip under the child — a darker shade of the child's own colour.
+  /// Without one, the theme's default lip.
   final Color? shadowColor;
 
   /// Must match the child's corners so the lip follows its shape.
@@ -79,7 +80,7 @@ class _ClickableWidgetState extends State<ClickableWidget> {
             Positioned.fill(
               child: Container(
                 decoration: BoxDecoration(
-                  color: widget.shadowColor ?? AppColors.lip,
+                  color: widget.shadowColor ?? context.appColors.lip,
                   borderRadius: BorderRadius.circular(widget.borderRadius),
                 ),
               ),

@@ -7,40 +7,52 @@ trigger: always_on
 > Every screen, widget, dialog, sheet and animation follows this, so the whole app looks and
 > feels like one product. Code that works but breaks it is **not done**.
 >
-> Source: the owner (2026-11-28) and the brand guideline in
+> Source: the owner (2026-11-28, 2026-12-02) and the brand guideline in
 > `user_stories/branding_and_theme/attachments/`. Companion rules: `.ai/rules/zakio_mascot.md`
 > (the mascot), `.ai/rules/clean_code.md` (where tokens live).
 
 ---
 
-## 1. One theme: a smooth dark theme
+## 1. Two themes, one place
 
-- **Zakio is dark-only.** There is no light theme and no theme switch: no `darkTheme` /
-  `ThemeMode`, no white or light screen backgrounds, no white sheets, dialogs or cards.
-- **Smooth dark, like Duolingo's dark theme:** deep, calm and soft. Never pure black
-  (`#000000`) as a surface, never pure white for body text.
+- **Light by default, dark when the phone is in dark mode** (`AppTheme.mode` =
+  `ThemeMode.system`; set `ThemeMode.light` there to force light). The light theme stands on
+  the brand cream with white cards; the dark one is a smooth, calm night like Duolingo's dark
+  theme. Never pure black (`#000000`) as a surface, never pure white for dark-mode body text.
+- **The look is decided in ONE place: `lib/app/app_theme.dart`.** It builds both themes from
+  the raw values in `AppColors` and carries the colours widgets need in `AppThemeColors`.
+  - **Widgets and screens never pick a colour.** They read the theme: `context.appColors` (by
+    meaning, below) or `Theme.of(context)` (text styles, the colour scheme).
+  - **`AppColors` is read only by `app_theme.dart`** (plus `color_ext.dart`); the mascot's art
+    uses `ZakioPalette`. Never `AppColors.x`, `Colors.x` or `Color(0x…)` anywhere else —
+    `test/app/theme_guard_test.dart` fails the build if one appears.
+  - A new kind of colour is a new field in `AppThemeColors`, with its light and dark values —
+    never a colour typed in a widget.
 - **Surfaces stack back to front:** `background` → `surface` (cards, sheets, dialogs, inputs)
   → `surfaceRaised` (a card on a card, toasts) → `border` (outlines, dividers, handles).
 - **Text:** `textPrimary` for content, `textSecondary` for supporting text, `textMuted` for
   hints and disabled labels.
-- **No white flash anywhere:** the native launch screens (Android `app_background`, iOS
-  `LaunchScreen.storyboard`, web `manifest.json`) use the same background, and the system
-  bars use light icons on every screen (`appSystemUiOverlayStyle`).
+- **No wrong-colour flash:** the native launch screens follow the phone too — Android
+  `app_background` in `values/` (cream) and `values-night/` (night), the iOS
+  `LaunchBackground` colour (any / dark), the web page's `prefers-color-scheme`. The system
+  bars' icons follow the theme (`AppTheme.systemUiOverlayStyle`).
 
-## 2. Colours — tokens only, each with one meaning
+## 2. Colours — by meaning, from the theme
 
-Every colour comes from `AppColors` (the UI) or `ZakioPalette` (the mascot). Never
-`Colors.x` or `Color(0x…)` in a widget.
+Every colour a widget uses is an `AppThemeColors` field (`context.appColors.<field>`); the
+mascot's own colours are `ZakioPalette`.
 
-| Token | Means | Notes |
+| Field | Means | Notes |
 |-------|-------|-------|
-| `brandPurple` `#601095` | The brand | The logo, the mascot, the 3D lip under primary buttons. Too dark for text or a button face on the dark background. |
-| `primary` | The main action of a screen | Buttons, focus, selection, progress. The brand purple lifted to read on dark. |
-| `brandLavender` | Secondary accent | Text links, soft highlights. |
-| `reward` (brand gold) | Stars, rewards, achievements | A dark label on it, never white. |
+| `primaryFace` / `primaryLip` / `onPrimary` | The main action of a screen | Purple on the brand purple's lip (`#601095`, the logo's colour), white label — in both themes. |
+| `secondaryFace` / `secondaryLip` / `secondaryBorder` / `onSecondary` | The quiet second action | An outlined key on the surface colour. |
+| `disabledFace` / `disabledLip` / `onDisabled` | Can't be pressed yet | Flat and quiet. |
+| `link` | Text links, soft highlights | The brand purple on light, the brand lavender on dark. |
+| `reward` (brand gold) | Stars, rewards, achievements | A fill with a dark label — never text. |
 | `success` | Correct, done | Not in the brand guideline — to confirm with the owner. |
-| `error` (brand coral) | Wrong answer, errors, destructive actions | A friendly coral, never alarm red. |
-| `info` (brand blue) | Hints and information | |
+| `error` | Wrong answer, errors, destructive actions | A friendly coral (deepened on light so it reads), never alarm red. |
+| `info` | Hints and information | The brand blue (deepened on light). |
+| `lip`, `scrim`, `mascotShadow`, `mascotGlow` | A clickable's default lip; behind dialogs; Zakio on this background | |
 
 - **Contrast:** body text ≥ 4.5:1 on its surface; large text and icons ≥ 3:1.
 - A colour keeps its meaning on every screen: never gold for an error, never coral for a reward.
@@ -70,16 +82,17 @@ Every colour comes from `AppColors` (the UI) or `ZakioPalette` (the mascot). Nev
 - **Everything tappable goes through `ClickableWidget`:** buttons, cards, tiles, answer
   choices, icons that do something. It stands on a darker lip, sinks onto it when pressed, and
   gives a light haptic tick — the user always feels the tap.
-- **Main actions are `AppButton`:** `AppButtonColors.primary` for the screen's main action,
-  `secondary` for the quiet second one (cancel, back, later). A button with no `onTap` turns
+- **Main actions are `AppButton`:** `AppButtonStyle.primary` for the screen's main action,
+  `AppButtonStyle.secondary` for the quiet second one (cancel, back, later); their colours
+  come from the theme. A button with no `onTap` turns
   disabled by itself; `isLoading` shows a spinner and ignores taps.
 - **Never** for an action: `ElevatedButton`, `FilledButton`, `OutlinedButton`,
   `FloatingActionButton`, `IconButton`, `InkWell`, or a bare `GestureDetector` with no press
   feedback. Ink ripples are off in the theme. `TextButton` only for plain text links (skip,
   terms, not now).
-- A new tappable look is a new preset in `AppButtonColors` or a parameter of
-  `ClickableWidget` — never a second press effect. The lip is a darker shade of the face's own
-  colour (or `AppColors.lip`).
+- A new tappable look is a new `AppButtonStyle` (with its colours in `AppThemeColors`) or a
+  parameter of `ClickableWidget` — never a second press effect. The lip is a darker shade of
+  the face's own colour (or the theme's `lip`).
 
 ## 6. Motion
 
@@ -131,8 +144,11 @@ with `ZakioMascot` — never images. **Read `.ai/rules/zakio_mascot.md` before a
 
 ## Self-check before saying "done"
 
-- Is every background, sheet and dialog dark? Any white or light surface, or a white flash?
-- Is every colour, size and duration a token with the right meaning?
+- Does it look right in BOTH the light and the dark theme? Any wrong-colour flash at launch?
+- Did every colour come from the theme (`context.appColors` / `Theme.of(context)`)? Any
+  `AppColors.`, `Colors.` or `Color(0x…)` outside `app_theme.dart` and the palettes? (The
+  guard test says.)
+- Is every size and duration a token with the right meaning?
 - Does every tappable thing go through `ClickableWidget` / `AppButton`? Any raw Material
   button, `InkWell` or silent `GestureDetector`?
 - Does it work in Arabic (RTL) and English?

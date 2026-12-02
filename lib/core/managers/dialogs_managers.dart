@@ -1,5 +1,5 @@
 import 'package:zakio/app/app.dart';
-import 'package:zakio/core/resources/app_colors.dart';
+import 'package:zakio/core/extensions/build_context_ext.dart';
 import 'package:zakio/core/resources/app_dimens.dart';
 import 'package:zakio/core/resources/app_fonts.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +31,7 @@ class DialogsManager {
   }) async {
     return await showGeneralDialog<T>(
       context: appContext,
-      barrierColor: barrierColor ?? AppColors.scrim,
+      barrierColor: barrierColor ?? appContext.appColors.scrim,
       barrierDismissible: barrierDismissible,
       barrierLabel: barrierLabel,
       transitionDuration: Duration(milliseconds: animationDurationInMilliseconds),
@@ -75,8 +75,8 @@ class DialogsManager {
       toastLength: toastLength,
       gravity: gravity ?? ToastGravity.BOTTOM,
       timeInSecForIosWeb: toastLength == Toast.LENGTH_LONG ? 3 : 1,
-      backgroundColor: backgroundColor ?? AppColors.surfaceRaised,
-      textColor: textColor ?? AppColors.textPrimary,
+      backgroundColor: backgroundColor ?? appContext.appColors.surfaceRaised,
+      textColor: textColor ?? appContext.appColors.textPrimary,
       fontSize: 16,
     );
   }
@@ -90,7 +90,6 @@ class DialogsManager {
       context: appContext,
       isScrollControlled: true,
       isDismissible: barrierDismissible,
-      backgroundColor: AppColors.surface,
       enableDrag: barrierDismissible,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -114,14 +113,14 @@ class DialogsManager {
                     Container(
                       height: 4,
                       width: 80,
-                      decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(10)),
+                      decoration: BoxDecoration(color: con.appColors.border, borderRadius: BorderRadius.circular(10)),
                     ),
                     const SizedBox(height: 16),
                     if (title != null) ...[
                       Text(
                         title,
                         style: TextStyle(
-                          color: AppColors.textPrimary,
+                          color: con.appColors.textPrimary,
                           fontSize: 22,
                           fontFamily: AppFonts.titlesFont(appContext),
                           fontWeight: FontWeight.w500,

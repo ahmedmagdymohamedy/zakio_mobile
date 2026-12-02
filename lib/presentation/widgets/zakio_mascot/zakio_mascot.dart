@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:zakio/core/extensions/build_context_ext.dart';
 import 'package:zakio/presentation/widgets/zakio_mascot/drawing/zakio_metrics.dart';
 import 'package:zakio/presentation/widgets/zakio_mascot/drawing/zakio_renderer.dart';
 import 'package:zakio/presentation/widgets/zakio_mascot/engine/zakio_controller.dart';
@@ -149,10 +150,13 @@ class _ZakioMascotState extends State<ZakioMascot> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) {
+    // His floor shadow and back-light come from the theme, so he fits the
+    // light and the dark background alike.
+    final colors = context.appColors;
     final Widget mascot = RepaintBoundary(
       child: CustomPaint(
         size: Size(widget.size, widget.size * ZakioMetrics.aspect),
-        painter: _ZakioPainter(_renderer, _controller),
+        painter: _ZakioPainter(_renderer, _controller, colors.mascotShadow, colors.mascotGlow),
       ),
     );
     final VoidCallback? onTap = widget.onTap;
@@ -162,14 +166,16 @@ class _ZakioMascotState extends State<ZakioMascot> with SingleTickerProviderStat
 }
 
 class _ZakioPainter extends CustomPainter {
-  _ZakioPainter(this.renderer, this.controller) : super(repaint: controller);
+  _ZakioPainter(this.renderer, this.controller, this.floorShadow, this.glow) : super(repaint: controller);
 
   final ZakioRenderer renderer;
   final ZakioController controller;
+  final Color floorShadow;
+  final Color glow;
 
   @override
-  void paint(Canvas canvas, Size size) => renderer.paint(canvas, size, controller.pose, effects: controller);
+  void paint(Canvas canvas, Size size) => renderer.paint(canvas, size, controller.pose, effects: controller, floorShadow: floorShadow, glow: glow);
 
   @override
-  bool shouldRepaint(_ZakioPainter old) => old.renderer != renderer || old.controller != controller;
+  bool shouldRepaint(_ZakioPainter old) => old.renderer != renderer || old.controller != controller || old.floorShadow != floorShadow || old.glow != glow;
 }

@@ -50,7 +50,7 @@ A repeated block is a bug, not a style choice.
 | Extension on a type (`String`, `BuildContext`, `DateTime`, `Duration`, `Color`) | `lib/core/extensions/<type>_ext.dart` |
 | Validation, regex, input formatters | `lib/core/validations/` |
 | Constants (limits, counts, durations, TTLs) | `lib/core/resources/app_constants.dart` |
-| Colors, fonts, assets | `app_colors.dart`, `app_fonts.dart`, `app_assets.dart` in `lib/core/resources/`; theme in `lib/app/app_theme.dart` (dark only — `.ai/rules/design_guidelines.md`) |
+| Colors, fonts, assets | The look (light + dark) is decided only in `lib/app/app_theme.dart`, from the raw values in `lib/core/resources/app_colors.dart`; widgets read colours from the theme (`context.appColors`, `Theme.of(context)`) — `.ai/rules/design_guidelines.md`. Fonts and assets: `app_fonts.dart`, `app_assets.dart` in `lib/core/resources/` |
 | Sizes, corner radii, spacing, touch targets | `lib/core/resources/app_dimens.dart` |
 | Anything tappable | `ClickableWidget` / `AppButton` in `lib/presentation/widgets/` |
 | The mascot (drawing, colours, animations) | `lib/presentation/widgets/zakio_mascot/` — `.ai/rules/zakio_mascot.md` |
@@ -64,8 +64,9 @@ A repeated block is a bug, not a style choice.
 ## 2. No hardcoding
 
 - No magic numbers for business values (limits, counts, durations, timeouts) → `AppConstants`.
-- No raw colors (`Colors.x`, `Color(0x…)`) in widgets or screens → `AppColors` or the theme
-  (the mascot's own colours → `ZakioPalette`).
+- No colour picked in a widget or screen — no `AppColors.x`, `Colors.x` or `Color(0x…)`: read the
+  theme (`context.appColors`, `Theme.of(context)`); the mascot's own colours → `ZakioPalette`.
+  `test/app/theme_guard_test.dart` enforces it.
 - No shared design size retyped in a widget (corner radius, outline, press depth, button height,
   touch target, screen padding) → `AppDimens`.
 - No font family typed inline → `AppFonts`.

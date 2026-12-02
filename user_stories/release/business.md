@@ -35,7 +35,8 @@ A new version of the app has to reach testers on Android and iPhone quickly and 
 - **Store records:** "Zakio - Kids Brain Games" on Google Play (Megz Games account) and on the App Store (Ahmed Magdy account), English (US) as the main language, free. Created 2026-11-28.
 - **Testing tracks only:** releases go to Google Play internal testing and TestFlight. Public release is a separate, deliberate step.
 - **Version numbers are permanent** in both stores once uploaded.
-- **Apple's tool deadline:** from April 2027, iPhone versions must be prepared with Apple's newer tools.
+- **Apple's tool deadline:** from April 2027, iPhone versions must be prepared with Apple's newer tools (Xcode 27). Apple flagged the first upload about it (accepted, warning only). Until then a release warns; from April 2027 it refuses to start on older tools.
+- **One version of the app:** there are no separate test / live environments for now; every build is the same app.
 
 ## Success metrics
 - Every release reaches both stores' testers in one run.

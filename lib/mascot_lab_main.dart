@@ -11,8 +11,8 @@ import 'package:zakio/dev/mascot_lab/mascot_lab_app.dart';
 /// flutter run -t lib/mascot_lab_main.dart
 /// ```
 ///
-/// No Firebase, no flavors — just the mascot on the app's dark theme. Not
-/// reachable from `dev_main.dart` or `live_main.dart`, so it never ships.
+/// No Firebase — just the mascot on the app's theme (light, or dark when the
+/// phone is). Not reachable from `main.dart`, so it never ships.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();

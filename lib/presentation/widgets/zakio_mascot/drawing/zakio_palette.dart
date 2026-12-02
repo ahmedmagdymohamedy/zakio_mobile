@@ -46,15 +46,16 @@ abstract final class ZakioPalette {
   static const Color mouthInside = Color(0xFF3B0A5E);
   static const Color tongue = Color(0xFFF590B6);
 
-  /// The soft back-light that lifts the purple silhouette off the dark
-  /// background (the brand lavender), and the floor shadow.
-  static const Color glow = Color(0xFFE1C3FF);
+  /// The default floor shadow and soft back-light (the brand lavender at
+  /// 10 %) — on screen the widget uses the theme's, so Zakio fits the light
+  /// and the dark background alike.
+  static const Color glow = Color(0x1AE1C3FF);
   static const Color floorShadow = Color(0x66000000);
 
   /// Effects: twinkles (the brand gold and lavender), motion marks, dust,
   /// confetti in the brand's colours, the sad cloud and its rain.
   static const Color sparkle = Color(0xFFF4CE45);
-  static const Color sparkleSoft = glow;
+  static const Color sparkleSoft = Color(0xFFE1C3FF);
   static const Color sparkleWhite = Color(0xFFFFFFFF);
   static const Color dust = Color(0xFFE4D8F7);
   static const List<Color> confetti = [Color(0xFF9038D9), Color(0xFF4698FC), Color(0xFFF4CE45), Color(0xFFFD8070), Color(0xFFE1C3FF)];

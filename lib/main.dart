@@ -5,10 +5,9 @@ import 'package:zakio/app/app_initialization.dart';
 import 'package:zakio/core/resources/app_assets.dart';
 import 'package:zakio/core/resources/app_languages.dart';
 
-//final NotificationManager notificationManager = ;
-Future<void> runZakioApp() async {
-  // Start point of the project ..
-  // here you can create an initialization for any plugin that require init before run app.
+/// The app's one entry point: `flutter run` / `flutter build` use it by
+/// default. There are no environments (flavors) for now.
+Future<void> main() async {
   await AppInitialization.init();
 
   runApp(
