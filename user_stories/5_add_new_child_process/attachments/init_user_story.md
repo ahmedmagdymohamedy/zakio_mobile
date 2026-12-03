@@ -20,13 +20,16 @@
   - **Logic Rule:** If "Visual Impairment" is selected, the system sets a flag to enable **High Contrast Mode** and remove color-based questions during the test.
   - **Logic Rule:** If "Motor Skills" is selected, the system sets a flag to enable **Large Touch Areas** (oversized buttons) for all interactive elements.
 
-1. **User Story: Cognitive Baseline Questionnaire** **As a** system, **I want** to ask the parent quick "Yes/No" questions about the child's current abilities, **so that** I can decide whether to trigger the Placement Test or start them directly at Level 1.
+1. **User Story: Cognitive Baseline Questionnaire** **As a** system, **I want** to ask the parent quick "Yes/No" questions about the child's current abilities, **so that** I can build a first picture of the child's skills and decide where the Placement Test starts for each skill, or start them directly at Level 1.
 
 - **Acceptance Criteria (AC):**
   - Display sequential, single-screen questions to avoid overwhelming the parent.
-  - Questions target basic milestones (e.g., "Can they read simple words?", "Can they identify basic colors?", "Can they name common animals?").
-  - **Bypass Logic:** If the parent answers "No" to the majority of the questions (e.g., >70%), bypass the Placement Test entirely. Display a success screen: _"Great! [Child's Name]'s journey will start from the very basics to build a strong foundation,"_ and route to Phase 4.
-  - If the parent answers "Yes" to the majority, proceed to Phase 2 (Parent Instructions).
+  - Questions target basic milestones (e.g., "Can they read simple words?", "Can they identify basic colors?", "Can they name common animals?", "Can they tell an orange from a banana?"). Each question is linked to the specific skill it checks.
+  - **Smart Baseline Logic (no fixed percentage):** The system reads the answers as a skill profile, not as an overall score. A child who cannot read yet but can tell an orange from a banana gets a different starting point than a child who can read but cannot tell them apart.
+  - Each skill starts where its answers point: a "No" starts that skill from the very basics; a "Yes" lets the Placement Test start that skill higher and search for the child's real level there.
+  - **Bypass Logic:** Only if the answers place the child at the very basics in every skill, bypass the Placement Test entirely. Display a success screen: _"Great! [Child's Name]'s journey will start from the very basics to build a strong foundation,"_ and route to Phase 4.
+  - Otherwise, proceed to Phase 2 (Parent Instructions); the Placement Test then starts each skill where the parent's answers point.
+  - _To confirm:_ the full question list, the skill each question checks, and whether a skill answered "No" is still tested or starts at the basics without testing.
 
 #### Phase 2: Parent Instructions & The Pledge
 

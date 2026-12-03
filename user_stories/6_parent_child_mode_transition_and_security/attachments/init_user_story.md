@@ -12,7 +12,11 @@
   - **Primary Text:** "Ready for an adventure! Please hand the device to [Child's Name]."
   - **Session Timer (Suggestion 2):** Display a dropdown or slider allowing the parent to set a time limit (e.g., 15 mins, 30 mins, Unlimited). Default is Unlimited.
   - **Action Button:** A massive, child-friendly "START" button.
-  - **Security Lock Tutorial (Suggestion 1):** Below the start button, display a small link: _"How to lock your phone to this app?"_. Tapping it opens a bottom sheet with quick instructions on enabling iOS Guided Access or Android Screen Pinning.
+  - **Automatic App Lock (Suggestion 1):** When the parent taps "START", the app locks the device to Zakio by itself (Android Screen Pinning / iOS Guided Access), so the child cannot leave the app.
+    - **Platform Note — Android:** The app turns Screen Pinning on by itself; the phone shows its own one-tap confirmation, which the parent accepts before handing the device over.
+    - **Platform Note — iPhone:** Apple lets an app start Guided Access by itself only on school- or company-managed (MDM-supervised) devices. On a family iPhone the parent must turn it on (triple-click the side button); the app checks whether Guided Access is on.
+  - **Fallback — Security Lock Tutorial:** If the automatic lock fails or is not allowed (the parent declines the Android confirmation, or a family iPhone without Guided Access), open a bottom sheet with quick instructions on enabling iOS Guided Access or Android Screen Pinning. A small link below the start button, _"How to lock your phone to this app?"_, opens the same bottom sheet at any time.
+  - **Release:** When the parent passes the "Exit to Parent" gate (Story 3), the app releases the lock it set.
 
 #### 2. User Story: The Child Sandbox Environment (Restricted Navigation)
 

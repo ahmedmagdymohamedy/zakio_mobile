@@ -50,7 +50,7 @@ files is defined in `.ai/templates/user_story_files.md` — follow it whenever y
 ```
 user_stories/
 ├── README.md                 ← index of every feature        (agent keeps it in sync)
-└── <feature>/                ← e.g. introduction
+└── <n>_<feature>/            ← e.g. 1_introduction
     ├── business.md           ← AGENT-owned
     ├── technical.md          ← AGENT-owned
     ├── backlog.md            ← AGENT-owned
@@ -141,7 +141,8 @@ Run these as the last required steps, before you tell the owner the work is comp
    exactly as it is.
 5. **A brand-new feature — only one the owner started** (never for general work): create
    `user_stories/<feature>/` with the three files (folder name
-   in lowercase snake_case, like `introduction`) and add its row to `user_stories/README.md`.
+   `<n>_<feature>`: its number in the owner's Trello Epics order, then lowercase snake_case,
+   like `1_introduction`) and add its row to `user_stories/README.md`, in that order.
    Do **not** create `attachments/` — that folder is the owner's to add when they have inputs.
    Anything the owner gave you in chat goes into `business.md`, not into attachments.
 6. **Self-check that step 1 happened** for every touched feature. In the final reply, name
