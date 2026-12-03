@@ -2,9 +2,11 @@
 
 **Description:** This epic covers the "Rank" tab, introducing a weekly micro-league system. It ensures a positive, safe competitive environment by grouping exactly 30 players of the _same_ rank together. It includes the weekly reset status screen, the horizontal progression track of animal tiers, and the dynamic leaderboard zones.
 
-#### Phase 1: The Weekly Status Screen (Monday Reveal)
+**League Week:** The week runs from **Saturday to Friday**; the weekly reset happens at the start of every Saturday (the exact reset time and time zone are to confirm).
 
-1. **User Story: Status Screen Trigger & Initialization** **As a** system, **I want** to intercept the user the first time they open the Rank tab after a weekly reset (Monday), **so that** I can show them the results of their previous week's effort before they see the new leaderboard.
+#### Phase 1: The Weekly Status Screen (Saturday Reveal)
+
+1. **User Story: Status Screen Trigger & Initialization** **As a** system, **I want** to intercept the user the first time they open the Rank tab after a weekly reset (Saturday), **so that** I can show them the results of their previous week's effort before they see the new leaderboard.
 
 - **Acceptance Criteria (AC):**
   - Trigger this full-screen modal only once per week upon entering the Rank tab.
@@ -64,6 +66,15 @@
   - **Beginner Leagues (Chicks 🐣, Rabbits 🐰, Turtles 🐢):** The Demotion Zone is completely REMOVED. The list only has a large Promotion Zone (e.g., Top 15) and a Safe Zone (Bottom 15).
   - **Mid/High Leagues (Cats 🐱 to Lions 🦁):** Introduce a small Demotion Zone (e.g., Bottom 5), which gradually increases in size as the rank gets higher, while the Promotion Zone shrinks.
   - **Apex League (Dragons 🐲):** High stakes. Small Promotion/Retention Zone, massive Demotion Zone.
+
+1. **User Story: Effort Rules (Zero-EXP & Inactive Players)** **As a** system, **I want** promotion to require real effort during the week, **so that** no child moves up without playing, and groups where nobody played never push their members up.
+
+- **Acceptance Criteria (AC):**
+  - **No Promotion Without Effort:** A child who ends the week with 0 Weekly EXP is never promoted, even if they finish inside the Promotion Zone.
+  - **Zero EXP in the Promotion or Safe Zone:** The child stays in their current Animal League (Step 3 shows the _Safe_ result).
+  - **Zero EXP in the Demotion Zone:** The child is demoted, like any other player in that zone.
+  - **Inactive for the Whole Week:** A child who did not open Zakio at all during the week was never placed in a league group that week, so their Animal League stays exactly as it was.
+  - _To confirm:_ what places a child in that week's group (opening the app, opening the Rank tab, or finishing a first lesson of the week).
 
 1. **User Story: Player Row & The Direct Rival** **As a** child, **I want** to see the details of the other players and easily spot the person right above me, **so that** I know who my immediate target is.
 

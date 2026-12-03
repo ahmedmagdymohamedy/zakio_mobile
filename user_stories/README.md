@@ -58,6 +58,7 @@ not on the board (`security`, `monitoring`, `branding_and_theme`, `release`) hav
 | `15_friends` | Friends | To confirm — the Trello card has no description yet. | Not built yet |
 | `16_get_premium_plan` | Get Premium Plan | To confirm — the Trello card has no description yet. | Not built yet |
 | `17_teachers_dashboard` | Teachers Dashboard | To confirm — the Trello card has no description yet. | Not built yet |
+| `18_subjects_arch_and_placement_with_machine_learning_model` | Subjects Architecture & Placement with a Machine Learning Model | To confirm — the Trello card has no description yet. In the owner's words: the subjects and their topics, and the AI model that runs them. | Not built yet |
 | `security` | Security | Every protection for families' data, the online services and the bill. Today: genuine-app protection — only the real Zakio app on a real Android phone or iPhone can reach the online services; invisible to families. | Built — not enforced yet |
 | `monitoring` | Monitoring | Every way the team learns the app broke for a family. Today: automatic crash reporting on Android and iPhone, readable despite scrambled code. | Built |
 | `branding_and_theme` | Branding and Theme | One look on every screen built from the Zakio brand — light by default, dark with the phone — the Zakio app icon, buttons that press down with a vibration, and Zakio the mascot drawn and animated by the app (idle life, hello wave, walk, celebrate, sad). | Built — Zakio shown in the team's mascot preview only |
