@@ -186,6 +186,7 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     required this.scrim,
     required this.mascotShadow,
     required this.mascotGlow,
+    required this.logo,
   });
 
   /// Surfaces, back to front: the screen, cards / sheets / dialogs, a card on
@@ -232,6 +233,10 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   final Color mascotShadow;
   final Color mascotGlow;
 
+  /// The ZAKIO wordmark: the brand purple on light, the white logo's soft
+  /// white on dark (the brand purple would vanish on the night).
+  final Color logo;
+
   static const AppThemeColors light = AppThemeColors(
     background: AppColors.lightBackground,
     surface: AppColors.lightSurface,
@@ -259,6 +264,7 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     scrim: AppColors.lightScrim,
     mascotShadow: AppColors.lightMascotShadow,
     mascotGlow: AppColors.transparent,
+    logo: AppColors.brandPurple,
   );
 
   static const AppThemeColors dark = AppThemeColors(
@@ -288,6 +294,7 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     scrim: AppColors.darkScrim,
     mascotShadow: AppColors.darkMascotShadow,
     mascotGlow: AppColors.darkMascotGlow,
+    logo: AppColors.darkTextPrimary,
   );
 
   @override
@@ -326,6 +333,7 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
       scrim: mix(scrim, other.scrim),
       mascotShadow: mix(mascotShadow, other.mascotShadow),
       mascotGlow: mix(mascotGlow, other.mascotGlow),
+      logo: mix(logo, other.logo),
     );
   }
 }

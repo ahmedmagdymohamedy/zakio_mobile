@@ -33,7 +33,7 @@ Centralize it when **any** of these is true:
 
 | Kind | Location | Existing |
 |------|----------|----------|
-| Device and app services (local storage, dialogs, logging, notifications, permissions) | `lib/core/managers/` | `SharedPreferencesManager`, `DialogsManager` |
+| Device and app services (local storage, dialogs, logging, sound, analytics, notifications, permissions) | `lib/core/managers/` | `SharedPreferencesManager`, `DialogsManager`, `LoggerManager`, `AudioManager`, `AnalyticsManager` |
 | Firebase and backend access | `lib/data/firebase/managers/` | `RtdbManager`; empty placeholders `firestore_manager.dart`, `remote_config_manager.dart`, `sql_connect_manager.dart` |
 | Navigation | `lib/core/resources/app_routes.dart` | `AppRouter` |
 | App-wide state shared by several screens | `lib/presentation/general_cubit/` | `AppDataCubit` |

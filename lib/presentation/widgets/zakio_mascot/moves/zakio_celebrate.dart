@@ -67,9 +67,13 @@ final class ZakioCelebrate extends ZakioMove {
       ..swing += 0.15 * air - flutter
       ..lift += 4 * air;
 
+    // Smiling eyes through the crouch, shut into ^ ^ only while the face is
+    // fully blended in, open again before it blends out — lids lowered
+    // halfway would read as grumpy.
+    final laugh = _C.smooth(_C.seg(p, 0.09, 0.14)) * (1 - _C.smooth(_C.seg(p, 0.8, 0.86)));
     f.face
-      ..closeLeft = 1
-      ..closeRight = 1
+      ..closeLeft = laugh
+      ..closeRight = laugh
       ..closedStyle = ZakioClosedEye.happy
       ..happyEyes = 1
       ..smile = 1

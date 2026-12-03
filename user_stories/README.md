@@ -41,7 +41,7 @@ not on the board (`security`, `monitoring`, `branding_and_theme`, `release`) hav
 
 | Folder | Feature | What it delivers (business view) | Status |
 |--------|---------|----------------------------------|--------|
-| `1_introduction` | Introduction and First-Time Onboarding | The first experience from app launch to the hand-off to sign-in: a branded splash that routes each user to the right place, and intro screens that show parents the app's educational value. | Not built yet |
+| `1_introduction` | Introduction and First-Time Onboarding | The first experience from app launch to the hand-off to sign-in: a living branded splash that routes each user to the right place, and four animated intro pages where Zakio shows parents the app's educational value. | Built — sign-in hand-off temporary, analytics not sent yet |
 | `2_authentication` | Authentication | Parents create an account and sign in without a password — a phone number with a one-time code (SMS or WhatsApp), or Google / Apple — then complete their profile once. | Not built yet |
 | `3_parent_welcome_survey` | Parent Welcome Survey | Three quick tap-only questions right after a new account (how they found Zakio, their goal, daily play time), skippable, so the business learns how to advertise and what parents want. | Not built yet |
 | `4_parent_dashboard_and_children_list` | Parent Dashboard & Children List | The parent's home: plan badge, settings and notifications on top; a card per child (level, streak, freezes) that expands into skill analytics and a teacher's note, a button into the lessons, and adding another child (one child on the free plan). | Not built yet |
@@ -61,7 +61,7 @@ not on the board (`security`, `monitoring`, `branding_and_theme`, `release`) hav
 | `18_subjects_arch_and_placement_with_machine_learning_model` | Subjects Architecture & Placement with a Machine Learning Model | To confirm — the Trello card has no description yet. In the owner's words: the subjects and their topics, and the AI model that runs them. | Not built yet |
 | `security` | Security | Every protection for families' data, the online services and the bill. Today: genuine-app protection — only the real Zakio app on a real Android phone or iPhone can reach the online services; invisible to families. | Built — not enforced yet |
 | `monitoring` | Monitoring | Every way the team learns the app broke for a family. Today: automatic crash reporting on Android and iPhone, readable despite scrambled code. | Built |
-| `branding_and_theme` | Branding and Theme | One look on every screen built from the Zakio brand — light by default, dark with the phone — the Zakio app icon, buttons that press down with a vibration, and Zakio the mascot drawn and animated by the app (idle life, hello wave, walk, celebrate, sad). | Built — Zakio shown in the team's mascot preview only |
+| `branding_and_theme` | Branding and Theme | One look on every screen built from the Zakio brand — light by default, dark with the phone — the Zakio app icon, buttons that press down with a vibration, the ZAKIO letters, and Zakio the mascot drawn and animated by the app (idle life, hello, walk, celebrate, sad, ta-da, think, hop, point) in little animated worlds any screen can show. | Built |
 | `release` | Release | One step ships each new version to Google Play internal testers and TestFlight, with scrambled code and crash-report keys sent first. | Built — 1.0.0+1 shipped to testing |
 
 Add a row here whenever the owner starts a new feature and its folder is created.

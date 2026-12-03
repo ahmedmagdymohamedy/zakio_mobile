@@ -19,7 +19,7 @@ import 'package:zakio/presentation/widgets/zakio_mascot/zakio_mascot.dart';
 ///
 /// still — the resting mascot, big (CELL px wide, default 480).
 /// turns — the resting mascot turned 0°…90° in 15° steps.
-/// film  — MOVE (wave | celebrate | sad | walkRight | walkLeft) as a filmstrip, one frame every
+/// film  — MOVE (any name in `ZakioMoves.byName`) as a filmstrip, one frame every
 ///         EVERY seconds; a loop is filmed for SECONDS (default 2.2), then
 ///         stopped and filmed while it blends out.
 /// frame — one big frame of MOVE at AT seconds (CELL px wide, default 480).
@@ -75,14 +75,7 @@ Future<void> _grid(String name, int count, int perRow, double cell, void Functio
   });
 }
 
-ZakioMove _named(String name) => switch (name) {
-  'wave' => ZakioMoves.wave,
-  'celebrate' => ZakioMoves.celebrate,
-  'sad' => ZakioMoves.sad,
-  'walkRight' => ZakioMoves.walkRight,
-  'walkLeft' => ZakioMoves.walkLeft,
-  _ => throw ArgumentError('Unknown MOVE "$name"'),
-};
+ZakioMove _named(String name) => ZakioMoves.byName[name] ?? (throw ArgumentError('Unknown MOVE "$name" — one of ${ZakioMoves.byName.keys.join(', ')}'));
 
 void main() {
   test('mascot review renders', () async {

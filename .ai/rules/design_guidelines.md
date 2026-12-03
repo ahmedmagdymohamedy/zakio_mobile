@@ -24,7 +24,7 @@ trigger: always_on
   - **Widgets and screens never pick a colour.** They read the theme: `context.appColors` (by
     meaning, below) or `Theme.of(context)` (text styles, the colour scheme).
   - **`AppColors` is read only by `app_theme.dart`** (plus `color_ext.dart`); the mascot's art
-    uses `ZakioPalette`. Never `AppColors.x`, `Colors.x` or `Color(0x…)` anywhere else —
+    uses `ZakioPalette`, his scenes' props `ZakioScenePalette`. Never `AppColors.x`, `Colors.x` or `Color(0x…)` anywhere else —
     `test/app/theme_guard_test.dart` fails the build if one appears.
   - A new kind of colour is a new field in `AppThemeColors`, with its light and dark values —
     never a colour typed in a widget.
@@ -103,6 +103,32 @@ mascot's own colours are `ZakioPalette`.
   or shortened; the mascot drops to `ZakioLife.lite` by itself.
 - Animation never blocks input or delays a decision.
 
+## 6b. Sound
+
+> Source: the owner (2026-12-03): calm background music that never takes attention, starting
+> and ending smoothly, paused when the app leaves the screen.
+
+- **Everything goes through `AudioManager`** (`lib/core/managers/audio_manager.dart`) — never
+  a player in a screen. A flow asks for its track when it starts (`playMusic`) and lets go
+  when it ends (`stopMusic`); the manager does the rest.
+- **Music is a bed, not a show:** light, cheerful and steady, no vocals, quiet
+  (`AppConstants.musicVolume`) — playful, never pushy. **Not sleepy either:** the owner turned
+  down a slow, dreamy solo piano as "music for sleep" (2026-12-03). Level every file to about
+  −21 dBFS RMS so tracks sit at the same quiet loudness.
+- **Nothing starts or stops abruptly:** music fades in and out (`musicFadeIn`,
+  `musicFadeOut`, …); it pauses at once when the app leaves the screen and fades back in on
+  return.
+- **Polite to the phone:** it mixes with other apps' audio (never stops the parent's
+  podcast), follows the iPhone's silent switch, and does not play on the web page.
+- **The parent can turn it off** wherever it plays (a music key, `AppIconButton`); the choice
+  is remembered on the phone.
+- **Files are found, never generated:** CC0 / public domain first, then free libraries that
+  allow commercial use in an app with no credit. Small (AAC `.m4a`, about 96 kbps) under
+  `assets/audio/`, and every file gets a row in `assets/audio/SOURCES.md` (source, author,
+  licence, changes) in the same task.
+- **Where sound plays is the owner's call:** today, music in the introduction only. Ask before
+  adding music or sound effects to another flow.
+
 ## 7. The parent zone and the child zone
 
 Zakio has two audiences. The **child gate** is the moment the app asks the parent to hand the
@@ -133,7 +159,10 @@ itself is not built yet; every child screen follows this from day one.)
 
 Zakio is the child's companion and the face of the app: greeting, guiding, celebrating,
 encouraging, keeping them company while something loads. He is drawn and animated in code
-with `ZakioMascot` — never images. **Read `.ai/rules/zakio_mascot.md` before any mascot work.**
+with `ZakioMascot` — never images — and stands in code-drawn environments through
+`ZakioStage` and `ZakioScenes`. **Agents are free to design new moves and scenes and use them
+in any flow** (owner, 2026-12-03). **Read `.ai/rules/zakio_mascot.md` before any mascot or
+scene work.**
 
 ## 9. Accessibility
 

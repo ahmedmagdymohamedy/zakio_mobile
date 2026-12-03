@@ -49,6 +49,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   logger: ^2.6.2
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -81,6 +82,8 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/translations/
+    # Only the music folder ships; assets/audio/SOURCES.md records each file's licence.
+    - assets/audio/music/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

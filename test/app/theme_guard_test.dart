@@ -10,6 +10,7 @@ const Set<String> _colourFiles = {
   'lib/core/resources/app_colors.dart',
   'lib/core/extensions/color_ext.dart',
   'lib/presentation/widgets/zakio_mascot/drawing/zakio_palette.dart',
+  'lib/presentation/widgets/zakio_scenes/zakio_scene_palette.dart',
 };
 
 final RegExp _colour = RegExp(r'\bAppColors\.|(?<![A-Za-z])Colors\.|\bColor\(0x');

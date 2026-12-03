@@ -1,3 +1,20 @@
 {
-  "get_started": "Get Started"
+  "app_name": "Zakio",
+  "get_started": "Get Started",
+  "page_of": "Page {} of {}",
+  "music_mute": "Turn the music off",
+  "music_unmute": "Turn the music on",
+  "intro_skip": "Skip",
+  "intro_next": "Next",
+  "intro_welcome_title": "Welcome to Zakio!",
+  "intro_welcome_subtitle": "Where fun meets learning in a safe environment.",
+  "intro_mind_title": "Supercharge Their Mind",
+  "intro_mind_subtitle": "Scientifically designed games that build logic, memory, and problem-solving skills.",
+  "intro_adaptive_title": "Grows With Your Child",
+  "intro_adaptive_subtitle": "Smart placement tests ensure your child always plays at the perfect difficulty level.",
+  "intro_progress_title": "Track Every Milestone",
+  "intro_progress_subtitle": "Get detailed insights into their cognitive growth and celebrate their wins.",
+  "coming_soon_title": "Coming soon",
+  "coming_soon_subtitle": "Signing in is the next part of Zakio we're building.",
+  "coming_soon_replay_intro": "Watch the introduction again"
 }

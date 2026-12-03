@@ -54,9 +54,13 @@ A repeated block is a bug, not a style choice.
 | Sizes, corner radii, spacing, touch targets | `lib/core/resources/app_dimens.dart` |
 | Anything tappable | `ClickableWidget` / `AppButton` in `lib/presentation/widgets/` |
 | The mascot (drawing, colours, animations) | `lib/presentation/widgets/zakio_mascot/` — `.ai/rules/zakio_mascot.md` |
+| Zakio's environments (scenes) and the stage that shows them | `lib/presentation/widgets/zakio_scenes/` — `.ai/rules/zakio_mascot.md` §7 |
+| The ZAKIO wordmark | `lib/presentation/widgets/zakio_wordmark/` |
 | User-visible text | a key in `lib/core/resources/string_keys.dart` + the value in **every** file in `assets/translations/` |
 | Navigation | `AppRouter` (`lib/core/resources/app_routes.dart`) |
 | Dialogs, toasts | `DialogsManager` (`lib/core/managers/dialogs_managers.dart`) |
+| Music and sounds | `AudioManager` (`lib/core/managers/audio_manager.dart`); files in `assets/audio/`, each recorded in `assets/audio/SOURCES.md` — `.ai/rules/design_guidelines.md` §6b |
+| An icon button | `AppIconButton` (`lib/presentation/widgets/app_icon_button.dart`) |
 | Data models | `lib/data/models/` (freezed) |
 | State shared by several screens | `lib/presentation/general_cubit/` |
 | Widgets used by only one page | `lib/presentation/pages/<page>/widgets/` — promote to `lib/presentation/widgets/` once a second page needs it |
@@ -65,7 +69,8 @@ A repeated block is a bug, not a style choice.
 
 - No magic numbers for business values (limits, counts, durations, timeouts) → `AppConstants`.
 - No colour picked in a widget or screen — no `AppColors.x`, `Colors.x` or `Color(0x…)`: read the
-  theme (`context.appColors`, `Theme.of(context)`); the mascot's own colours → `ZakioPalette`.
+  theme (`context.appColors`, `Theme.of(context)`); the mascot's own colours → `ZakioPalette`,
+  his scenes' prop colours → `ZakioScenePalette`.
   `test/app/theme_guard_test.dart` enforces it.
 - No shared design size retyped in a widget (corner radius, outline, press depth, button height,
   touch target, screen padding) → `AppDimens`.

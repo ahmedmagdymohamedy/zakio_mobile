@@ -2,7 +2,7 @@
 trigger: always_on
 ---
 
-# 🚨 MANDATORY: Zakio, the Mascot — Drawn in Code, Animated by Moves 🚨
+# 🚨 MANDATORY: Zakio, the Mascot — Drawn in Code, Animated by Moves, at Home in His Scenes 🚨
 
 > Zakio is drawn entirely in code with paths and animated live, like the Megz hero of
 > sweetgathering — and goes further: he can **turn** away from the camera, layer animations,
@@ -10,8 +10,32 @@ trigger: always_on
 > Every animation is one small, pure "move" on a shared engine, so hundreds can be added
 > without the core growing.
 >
-> Applies to anything under `lib/presentation/widgets/zakio_mascot/`, the mascot lab, and any
-> screen that shows Zakio. Companion: `.ai/rules/design_guidelines.md`.
+> Applies to anything under `lib/presentation/widgets/zakio_mascot/`,
+> `lib/presentation/widgets/zakio_scenes/` (his environments), `zakio_wordmark/`, the mascot
+> lab, and any screen that shows Zakio or a scene. Companion: `.ai/rules/design_guidelines.md`.
+
+---
+
+## 🎨 Creative freedom — design new moves and scenes, use them anywhere
+
+> Source: the owner (2026-12-03): AI agents should feel free to design new animations for
+> Zakio and new environments, and use them in any flow.
+
+- **You don't need permission.** Working on any flow — parent or child zone — you may design a
+  new **move** (an animation) or a new **scene** (an environment Zakio stands in), and put any
+  existing move or scene on any screen, whenever it makes the screen clearer, warmer or more
+  fun. Be generous: Zakio is the face of the app, not a decoration kept for special screens.
+- **Good moments:** first impressions and onboarding, explaining an idea in a picture,
+  loading and waiting, empty states, success and rewards, a gentle "try again", hand-offs
+  between parent and child, celebrating a milestone.
+- **Reuse first:** look through `ZakioMoves.byName` and `ZakioScenes.byName`. A close match
+  gets a parameter (a direction, a height, a timing) rather than a copy.
+- **Still the owner's call — ask first:** Zakio's look and rig (shape, proportions, face,
+  `ZakioPalette`), the brand colours, any image / Lottie / Rive / video, a new package, sound
+  and music, and letters in the art.
+- **Done means:** the recipe followed (§4 for moves, §7 for scenes), registered, checked with
+  review renders in light **and** dark (and right-to-left for scenes), the tests green, and a
+  line in `user_stories/branding_and_theme/backlog.md` plus the using feature's backlog.
 
 ---
 
@@ -39,6 +63,9 @@ trigger: always_on
 
 - Every frame is drawn with paths in code through `ZakioMascot`. No sprite sheets, PNG or GIF
   frames, Lottie, Rive or video. The logo files are for the app icon and the stores only.
+- **The ZAKIO wordmark** is drawn in code too — `ZakioWordmark`, from the logo's own letter
+  paths (`zakio_wordmark_letters.dart`, generated from the SVG: regenerate, never hand-edit),
+  in the theme's `logo` colour. It and the badge's Z are the only letters in the art.
 - **Flat brand style:** no outlines; per part a base, at most one hard-edged shade
   (`hoodShade`, toward the brand purple — never grey or black) and one light. Same-colour
   parts are told apart by that shade (a far limb in the far tone, a near limb's hard shadow on
@@ -100,7 +127,9 @@ The one entry point is `zakio_mascot.dart`:
    most 24 particles at once, each alive at most about 2 s, flat 1–2-tone shapes, colours in
    `ZakioPalette`; `fxTail` for effects that outlive the move. A jump or a prop may go above the
    canvas: leave room above him on screen.
-7. **Register it:** one line in `ZakioMoves`, and in `ZakioMoves.all`.
+7. **Register it:** one line in `ZakioMoves`, and one in `ZakioMoves.byName` (`all`, the lab's
+   buttons and the review renders read it). A new **loop** also adds its cycle to the loop
+   test's `_loopCycles`.
 8. **Check it** (§6) before calling it done.
 
 ## 5. Performance — hard rules
@@ -121,16 +150,63 @@ The one entry point is `zakio_mascot.dart`:
   `ZakioMoves.all` must start and end at rest (one-shots) or repeat every cycle (loops).
 - **Review renders** (look at them; never commit them):
   `REVIEW_OUT=<scratch dir> MODE=still|turns|film|frame MOVE=<name> [THEME=dark] flutter test test/dev/zakio_mascot_review_test.dart`
-  — check him on the light (default) and the dark background.
+  — check him on the light (default) and the dark background. `MOVE` is any name in
+  `ZakioMoves.byName`.
 - **On a phone:** `flutter run -t lib/mascot_lab_main.dart` — every move, walking across the
   screen, slow motion, small sizes.
+
+---
+
+## 7. Environments — `lib/presentation/widgets/zakio_scenes/`
+
+A **scene** is a place Zakio stands in: the ground, the sky, the props round him, and what he
+does there. Scenes are the mascot's moves turned into places, with the same contract.
+
+| Piece | What |
+|-------|------|
+| `zakio_scene.dart` | `ZakioScene` (the contract), `ZakioCue`, `ZakioSceneFrame`, `ZakioSceneMetrics` (the 360 × 300 design box, Zakio 120 wide in every scene) |
+| `zakio_stage.dart` | `ZakioStage(scenes:, page:, alignment:)` — the one widget that shows scenes |
+| `zakio_scene_kit.dart` | shared props: floor, oval, chunky block with its lip, balloon, star, dot, line |
+| `zakio_scene_palette.dart` | prop colours: the brand's, each with its lip |
+| `scenes/` | one file per scene; `zakio_scenes.dart` is the `ZakioScenes` registry |
+
+- **The stage** owns the clock and **one** Zakio. Given several scenes and a `page` (a
+  `PageView`'s position), it cross-fades and slides them, walks Zakio from one scene's spot to
+  the next, and runs only the settled scene's clock and cues. Right-to-left screens draw the
+  scenes mirrored (never Zakio). Reduced motion shows each scene's poster frame.
+- **A scene is pure:** a `const` class that stores nothing; it draws from `f.t` (since it came
+  on screen, even mid-swipe — for entrances and drifts) and `f.cycleT` (within its cycle, which
+  runs only once its page settles — for what repeats with its cues). It gives `cycle`, `posterTime`, `cues` (one-shots at times in the cycle, each
+  finishing inside it; a move with a direction gives its mirrored twin), `mascotFeet` (where he
+  stands; a scene may move him, e.g. hops between steps — then time the travel to the move),
+  `paintBehind` and `paintFront`.
+- **Colours:** neutral things (ground, cards, clouds, strings) take the theme's surfaces
+  through `f.colors`, so the scene fits light and dark; props take `ZakioScenePalette`. Every
+  colour goes through `f.tint(...)` so the scene fades as one. Check contrast on cream *and*
+  night (lavender and white vanish on cream; the brand purple vanishes on night).
+- **Shape:** the flat brand style of §1 — a face, one hard-edged lip, at most one shine; keep
+  the art inside the design box (an edge cut by the box shows on screen); no letters.
+- **Performance:** §5 applies — paths built once, `static final` paints, no `saveLayer` or
+  blur (a glow is `ZakioFx.softLight`), at most 24 particles alive.
+- **Recipe for a new scene:**
+  1. The idea in one line: what the parent or child sees, and what it means.
+  2. One file, `scenes/zakio_<name>_scene.dart`: `final class Zakio<Name>Scene extends ZakioScene`.
+  3. Register it: one line in `ZakioScenes`, and one in `ZakioScenes.byName`.
+  4. Check it: `test/presentation/widgets/zakio_scenes/zakio_scenes_test.dart` checks every
+     scene's cues and spots; look at
+     `REVIEW_OUT=<scratch dir> SCENE=<name> AT=0.5,1.5,3 [THEME=dark] [DIR=rtl] flutter test test/dev/zakio_scene_review_test.dart`.
+  5. Use it: `ZakioStage(scenes: [ZakioScenes.<name>])` on any screen.
+- **Whole screens:** `REVIEW_OUT=<dir> LANG_CODE=en|ar THEME=dark SCALE=1.3 flutter test test/dev/intro_review_test.dart`
+  renders the first-launch flow at phone size with the real font — copy it for a new flow.
 
 ---
 
 ## Self-check before saying "done"
 
 - Is every new shape drawn in code, flat, in `ZakioPalette` colours, true to the logo?
-- Is the move one file + one registry line, pure in time, at rest at both ends (or periodic)?
+- Is the move one file + its registry lines, pure in time, at rest at both ends (or periodic)?
+- Is a new scene one file + its registry lines, pure in time, inside its box, readable on cream
+  and night, mirrored correctly right-to-left, still on its poster frame with reduced motion?
 - Does it read at 40 px, and turned 60°? Does anything cover his face?
 - Any new path, paint, list or closure, `saveLayer` or blur per frame?
 - Cute and kind?

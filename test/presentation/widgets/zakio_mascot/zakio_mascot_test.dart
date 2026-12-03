@@ -42,6 +42,12 @@ void _expectSame(ZakioPose a, ZakioPose b) {
   }
 }
 
+/// Each loop's cycle in seconds — a new loop adds its line here.
+final Map<ZakioMove, double> _loopCycles = {
+  ZakioMoves.walkRight: ZakioWalk.cycle,
+  ZakioMoves.walkLeft: ZakioWalk.cycle,
+};
+
 void main() {
   final rest = ZakioPose()..resetBody();
 
@@ -56,7 +62,7 @@ void main() {
     test('every loop is at rest with no weight, and repeats every cycle', () {
       for (final move in ZakioMoves.all.where((m) => m.loops)) {
         _expectSame(_poseAt(move, 0.37, weight: 0), rest);
-        _expectSame(_poseAt(move, 0.37), _poseAt(move, 0.37 + ZakioWalk.cycle));
+        _expectSame(_poseAt(move, 0.37), _poseAt(move, 0.37 + _loopCycles[move]!));
       }
     });
 

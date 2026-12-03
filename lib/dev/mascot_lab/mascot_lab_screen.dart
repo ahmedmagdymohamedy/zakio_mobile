@@ -7,7 +7,8 @@ import 'package:zakio/presentation/widgets/app_button.dart';
 import 'package:zakio/presentation/widgets/zakio_mascot/drawing/zakio_metrics.dart';
 import 'package:zakio/presentation/widgets/zakio_mascot/zakio_mascot.dart';
 
-/// The mascot lab: play every animation, walk Zakio across the screen,
+/// The mascot lab: play every one-shot (one button per `ZakioMoves.byName`
+/// entry), walk Zakio across the screen,
 /// slow time down, and see him small. A developer tool, never shipped to
 /// families, so its labels are not translated.
 class MascotLabScreen extends StatefulWidget {
@@ -73,9 +74,8 @@ class _MascotLabScreenState extends State<MascotLabScreen> {
                 runSpacing: 14,
                 alignment: WrapAlignment.center,
                 children: [
-                  _LabButton('Say hi', () => _zakio.play(ZakioMoves.wave)),
-                  _LabButton('Celebrate', () => _zakio.play(ZakioMoves.celebrate)),
-                  _LabButton('Sad', () => _zakio.play(ZakioMoves.sad)),
+                  for (final entry in ZakioMoves.byName.entries)
+                    if (!entry.value.loops) _LabButton(entry.key, () => _zakio.play(entry.value)),
                   _LabButton('Walk left', () => _walk(-1)),
                   _LabButton('Walk right', () => _walk(1)),
                   _LabButton('Stop', _facing == 0 ? null : _stop),

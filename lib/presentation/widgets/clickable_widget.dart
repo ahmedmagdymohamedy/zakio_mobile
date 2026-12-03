@@ -20,12 +20,16 @@ class ClickableWidget extends StatefulWidget {
   /// Must match the child's corners so the lip follows its shape.
   final double borderRadius;
 
+  /// What a screen reader says for it, when its child has no words (an icon).
+  final String? semanticLabel;
+
   const ClickableWidget({
     super.key,
     required this.child,
     required this.onTap,
     this.shadowColor,
     this.borderRadius = AppDimens.radius,
+    this.semanticLabel,
   });
 
   @override
@@ -70,6 +74,7 @@ class _ClickableWidgetState extends State<ClickableWidget> {
     return Semantics(
       button: true,
       enabled: isEnabled,
+      label: widget.semanticLabel,
       child: GestureDetector(
         onTapDown: isEnabled ? _onTapDown : null,
         onTapUp: isEnabled ? _onTapUp : null,

@@ -1,3 +1,20 @@
 {
-  "get_started": "ابدأ الآن"
+  "app_name": "زاكيو",
+  "get_started": "ابدأ الآن",
+  "page_of": "الصفحة {} من {}",
+  "music_mute": "إيقاف الموسيقى",
+  "music_unmute": "تشغيل الموسيقى",
+  "intro_skip": "تخطي",
+  "intro_next": "التالي",
+  "intro_welcome_title": "أهلاً بك في زاكيو!",
+  "intro_welcome_subtitle": "حيث تلتقي المتعة بالتعلّم في بيئة آمنة.",
+  "intro_mind_title": "قوِّ عقل طفلك",
+  "intro_mind_subtitle": "ألعاب مصمَّمة علمياً تبني المنطق والذاكرة ومهارات حل المشكلات.",
+  "intro_adaptive_title": "ينمو مع طفلك",
+  "intro_adaptive_subtitle": "اختبارات ذكية لتحديد المستوى تضمن أن يلعب طفلك دائماً في المستوى المناسب تماماً.",
+  "intro_progress_title": "تابِع كل إنجاز",
+  "intro_progress_subtitle": "احصل على رؤى مفصّلة عن نموّه الذهني واحتفل بإنجازاته.",
+  "coming_soon_title": "قريباً",
+  "coming_soon_subtitle": "تسجيل الدخول هو الجزء التالي الذي نبنيه في زاكيو.",
+  "coming_soon_replay_intro": "شاهد المقدمة مرة أخرى"
 }
