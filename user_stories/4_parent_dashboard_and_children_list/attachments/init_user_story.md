@@ -24,7 +24,7 @@
     - If today's lesson is complete: The flame is bright orange/glowing, with the streak number (e.g., "🔥 5").
     - If today's lesson is NOT complete: The flame is gray/dimmed out.
   - **Streak Freezes (The Ice Cubes):**
-    - Show up to 2 small Ice Cube icons next to the flame.
+    - Show up to 4 small Ice Cube icons next to the flame.
     - Solid blue ice cube = Freeze available.
     - Outlined/Empty ice cube = Freeze used.
     - Add a small tooltip or info icon: "Protects your streak if you miss a day!"

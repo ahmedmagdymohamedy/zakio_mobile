@@ -91,3 +91,11 @@
     - Identify their lowest score and display: _"Next Big Adventure: We designed a custom path to make them a genius in [Lowest Subject]"_.
   - Display a primary CTA button: _"Start The Journey"_.
   - Upon tapping, route the parent to the Home Dashboard, where the new child's card is now successfully added to the Children List.
+
+**11. User Story: Reminders Permission (First Child Only)** **As a** system, **I want** to ask the parent to turn on reminders right after their first child is added, **so that** the parent understands what the reminders are for and is more likely to allow them.
+
+- **Acceptance Criteria (AC):**
+  - Triggered once, when the parent taps "Start The Journey" after adding their **first** child, before the Home Dashboard opens. Not shown for later children, nor when notifications are already allowed.
+  - Display a friendly screen with the Zakio mascot: _"We'll remind you when it's [Child's Name]'s learning time, so their streak keeps growing."_
+  - **"Turn on reminders"** (primary) opens the phone's own notification permission dialog. **"Not now"** (secondary) skips it without asking.
+  - Either way, continue to the Home Dashboard. The reminder rules themselves live in the Loyalty epic (Epic 12).
