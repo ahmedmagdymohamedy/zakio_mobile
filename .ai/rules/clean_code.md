@@ -56,7 +56,7 @@ A repeated block is a bug, not a style choice.
 | The mascot (drawing, colours, animations) | `lib/presentation/widgets/zakio_mascot/` — `.ai/rules/zakio_mascot.md` |
 | Zakio's environments (scenes) and the stage that shows them | `lib/presentation/widgets/zakio_scenes/` — `.ai/rules/zakio_mascot.md` §7 |
 | The ZAKIO wordmark | `lib/presentation/widgets/zakio_wordmark/` |
-| User-visible text | a key in `lib/core/resources/string_keys.dart` + the value in **every** file in `assets/translations/` |
+| User-visible text | a key in `lib/core/resources/string_keys.dart` + the value in **every** file in `assets/translations/` (the Arabic always in Modern Standard Arabic, never a dialect — `design_guidelines.md` §3b) |
 | Navigation | `AppRouter` (`lib/core/resources/app_routes.dart`) |
 | Dialogs, toasts | `DialogsManager` (`lib/core/managers/dialogs_managers.dart`) |
 | Music and sounds | `AudioManager` (`lib/core/managers/audio_manager.dart`); files in `assets/audio/`, each recorded in `assets/audio/SOURCES.md` — `.ai/rules/design_guidelines.md` §6b |

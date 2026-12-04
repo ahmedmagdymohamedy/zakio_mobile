@@ -87,7 +87,7 @@ A parent opening Zakio for the first time should feel, within seconds, that this
 - **A signed-in parent always goes home**, whatever this phone remembers about the introduction.
 - **Sign-in and the parent's home are not built yet:** for now both are replaced by a temporary "Coming soon" screen, with a button to watch the introduction again (see Not built yet).
 - **Music** is a free piece with no credit required ("Happy Vibes" by Ruskerdax, public domain), played at a low level; it plays only in the introduction, only on phones.
-- **Copy** is the examples given in the user story; the Arabic is the team's own translation (to confirm).
+- **Copy** is the examples given in the user story; the Arabic is the team's own translation, in Modern Standard Arabic like all of the app's Arabic (owner, 2026-12-04); its wording is still to confirm.
 - The introduction is part of the **parent zone**: readable text, familiar patterns.
 
 ## Success metrics

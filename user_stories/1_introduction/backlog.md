@@ -5,6 +5,7 @@
 
 ## Changes
 
+- 2026-12-04 — The app's Arabic is always Modern Standard Arabic, never a dialect (owner; design guidelines §3b). The introduction's Arabic copy was checked and already is; its wording is still to confirm.
 - 2026-12-03 — Intro music changed at the owner's request ("this music is for sleep"): "Happy Vibes" by Ruskerdax (CC0, a light, cheerful loop) replaces "Bluebonnet"; levelled to the same quiet loudness.
 - 2026-12-03 — Calm background music in the introduction (owner): "Bluebonnet" by Kistol (CC0, soft piano loop), quiet, fading in and out, paused when the app leaves the screen, iOS silent switch respected, mixed with other audio; a music key (top start corner) mutes it, remembered on the phone. New package `audioplayers`, new `AudioManager`.
 - 2026-12-03 — Built the splash (Zakio drops in over the code-drawn ZAKIO wordmark, ≥ 2 s, routing) and the four animated intro pages on one shared Zakio stage, with swipe / Next / Skip / back, dots, haptic and analytics events; authored business + technical. Deviations: the logo is the living mascot + wordmark drawn in code (not the logo image); the splash uses the theme background (cream / night), not a separate "primary brand" colour; sign-in and home are a temporary "Coming soon" screen; events go to the debug log only (no analytics service yet); no music or sounds.

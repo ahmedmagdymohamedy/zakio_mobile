@@ -67,6 +67,23 @@ mascot's own colours are `ZakioPalette`.
 - **Arabic (RTL) and English on every screen:** directional padding and alignment, mirrored
   arrows, no text clipped in either language.
 
+## 3b. Arabic — always Modern Standard Arabic
+
+> Source: the owner (2026-12-04): the app's Arabic is native Arabic, forever — not the
+> Egyptian accent, nor any other.
+
+- **Every Arabic word the user meets is Modern Standard Arabic (fusha)** — never Egyptian,
+  Gulf, Levantine, Maghrebi or any other dialect. That holds on every screen, parent zone and
+  child zone alike: `assets/translations/ar.json`, Zakio's lines, errors and toasts,
+  notifications, the store listing.
+- **Spoken Arabic too:** any voice-over, narration or text-to-speech is Modern Standard Arabic
+  with a neutral pronunciation — no regional accent.
+- **No dialect word or spelling slips in to sound friendly:** the warmth comes from short,
+  simple, kind wording.
+- **Copy that arrives in a dialect is rewritten in Modern Standard Arabic**, keeping its
+  meaning — whether it comes from the owner's chat, a design or a user story. The language an
+  agent chats with the owner in never changes this.
+
 ## 4. Shape and space
 
 - **Chunky and round:** `AppDimens.radius` for buttons, cards, inputs and tiles;
@@ -180,6 +197,7 @@ scene work.**
 - Is every size and duration a token with the right meaning?
 - Does every tappable thing go through `ClickableWidget` / `AppButton`? Any raw Material
   button, `InkWell` or silent `GestureDetector`?
-- Does it work in Arabic (RTL) and English?
+- Does it work in Arabic (RTL) and English? Is every Arabic string (and any Arabic voice) Modern
+  Standard Arabic, with no dialect word?
 - On a child screen: one clear action, big targets, no reading needed, instant feedback, no
   dead end, nothing harsh, no way out without the parent?
