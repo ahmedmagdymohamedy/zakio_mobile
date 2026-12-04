@@ -7,8 +7,9 @@
 1. **User Story: Basic Information & Avatar Selection** **As a** parent, **I want** to input my child's basic details and select an avatar, **so that** I can create a personalized profile for them.
 
 - **Acceptance Criteria (AC):**
-  - The screen displays input fields for: Child's Name, Age, and Gender.
-  - **Dev Note / UI:** Display an informative tooltip next to the "Age" field stating: _"Age does not affect the game's difficulty; our smart test determines their actual level."_
+  - The screen displays input fields for: Child's Name, Date of Birth, and Gender.
+  - **Date of Birth (mandatory):** day, month and year, saved with the child. The child's age is worked out from it, and it drives Zakio's birthday celebration (Epic 13, Child Profile).
+  - **Dev Note / UI:** Display an informative tooltip next to the "Date of Birth" field stating: _"Age does not affect the game's difficulty; our smart test determines their actual level."_
   - **Quick Avatar:** Instead of a fixed list of avatars, the parent sets the child's starting look in a few taps on the cartoon avatar — boy or girl (from the Gender field), skin tone, hair style and hair colour. A ready look is pre-selected, so this takes seconds. The child completes it later in their room (Epic 13, Child Profile).
   - The "Next" button remains disabled until all mandatory fields are filled (the avatar always has a ready look).
 

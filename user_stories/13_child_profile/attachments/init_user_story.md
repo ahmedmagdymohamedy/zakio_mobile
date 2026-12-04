@@ -4,7 +4,7 @@
 
 **Roles:** the **child** builds their look and decorates; the **parent** sets the starting look, adds real photos, views, shares and sends gifts; **visitors** (other children) only look and leave a heart; **Zakio** is the guide.
 
-_Part 2 (the card "Child Profile — Part 2") holds the items and buying, the garden, the profile card, visits, sharing, the parent gift, tunable values and dependencies._
+_Part 2 (the card "Child Profile — Part 2") holds the items and buying, the garden, the profile card, visits, sharing, the parent gift, room life and moments (Zakio's visits, birthdays, the album, sounds), tunable values and dependencies._
 
 #### Principles (apply to every story)
 
@@ -102,8 +102,10 @@ _Part 2 (the card "Child Profile — Part 2") holds the items and buying, the ga
   - Trophies stand on the bookshelf. When the first trophy is earned and no shelf is placed, a simple shelf is given free and placed.
   - The shelf shows the **6 newest** trophies. Tapping it opens the **Trophy Cabinet**: every trophy as a picture, with an icon for where it came from.
 
-**10. User Story: The Day & Night Window** **As a** child, **I want** my room's window to follow the real time of day, **so that** the room feels alive.
+**10. User Story: The Living Window** **As a** child, **I want** my room's window to follow the real time of day and the year's occasions, **so that** the room feels alive.
 
 - **Acceptance Criteria (AC):**
   - By the phone's time: morning light, a bright afternoon, an orange sunset, and a night sky with moon and stars. Clouds drift slowly.
   - At night the room's light softens a little. The garden's sky follows the same time (Story 14).
+  - **Occasions, all automatic:** a crescent and a lantern in the night sky during Ramadan; small fireworks and a festive garland on the nights of Eid al-Fitr and Eid al-Adha; now and then a light rain on winter days (December to February).
+  - Nobody sets dates by hand: Ramadan and the Eids are worked out each year from the Hijri calendar, winter from the month. A day's difference from the moon sighting is fine for decoration.

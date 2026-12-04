@@ -1,4 +1,4 @@
-### Epic 13: Child Profile — Part 2 (Items, Garden, Visits, Sharing & Parent Gift)
+### Epic 13: Child Profile — Part 2 (Items, Garden, Visits, Sharing, Parent Gift & Room Life)
 
 _Part 1 (the card "Child Profile") holds the description, the principles, the avatar and the room (Stories 1–10)._
 
@@ -40,9 +40,9 @@ _Part 1 (the card "Child Profile") holds the description, the principles, the av
 **14. User Story: Unlocking the Garden** **As a** child, **I want** to grow my home outside, **so that** I have a big goal to work toward.
 
 - **Acceptance Criteria (AC):**
-  - Before unlocking, the room shows a door to the garden with a lock and the level number. The first tap makes Zakio explain: reach the level, then buy the garden.
+  - Before unlocking, the room shows a small garden sign (a tree with an arrow), with a lock and the level number. The first tap makes Zakio explain: reach the level, then buy the garden.
   - It opens at **player level 5** and is then bought with Zak Coins at a **high price** — a long-term goal (about six weeks of lessons).
-  - Once bought, the door switches between the **room view** and the **house view** (the room with the garden around it). The day and night sky follows the phone's time.
+  - Once bought, the sign switches between the **room view** and the **house view** (the room with the garden around it). The day and night sky follows the phone's time.
 
 **15. User Story: The Garden's Spots** **As a** child, **I want** clear places outside for my bikes, games and friends, **so that** my garden grows with me.
 
@@ -69,6 +69,7 @@ _Part 1 (the card "Child Profile") holds the description, the principles, the av
 - **Acceptance Criteria (AC):**
   - Opened from a player's row in the Rank leaderboard (Epic 10) or from Friends (Epic 15).
   - **Read-only:** the avatar waves hi to the visitor; no picker, storage, Shop or editing. Only the first name, avatar, level, room and garden show.
+  - **Tapping an item** shows its picture and where it comes from: the Shop (a coin icon) or how it is earned. It counts as interest for the visitor's next goal (Epic 14, Story 13).
   - **Real photos are hidden:** frames show their built-in picture.
   - **Heart:** a visitor can tap a big heart, once per day per room.
   - **Hearts are a number only:** the owner sees how many hearts their room got (and "3 new hearts!" since their last visit), never who gave them.
@@ -89,9 +90,47 @@ _Part 1 (the card "Child Profile") holds the description, the principles, the av
 - **Acceptance Criteria (AC):**
   - **Earned by the child's effort:** every league week (Saturday to Friday) in which the child played **3 days or more** gives the parent **one gift** to send to that child. It can be sent until the end of the next week; gifts don't pile up.
   - **Where:** a "Send a gift to [Child's Name]" button in the child's "This Week" report (Epic 12, Story 15) and a small gift badge on the child's card in the Parent Dashboard (Epic 4).
-  - **Choosing:** 3 items the child doesn't own yet, picked by the game, and one of 4 voiced messages ("Proud of you!", "Keep shining!", "You're a star!", "We love you!"), signed "Mom", "Dad" or "Mom & Dad".
+  - **Choosing:** 3 items the child doesn't own yet, picked by the game — the child's current goal item first (Epic 14, Story 14) — and one of 4 voiced messages ("Proud of you!", "Keep shining!", "You're a star!", "We love you!"), signed "Mom", "Dad" or "Mom & Dad".
   - **Receiving:** a wrapped box appears in the room. Next visit, Zakio says "You have a gift from your parents!"; tapping the box opens it like a Mystery Box (Epic 11), the message plays, and the item goes to its spot if empty, otherwise to storage.
   - **Free:** a grant from the game — no real money and none of the child's coins.
+
+#### Phase 7: Room Life & Moments
+
+**20. User Story: Zakio Drops By** **As a** child, **I want** Zakio to notice what's new in my room, **so that** I feel people are looking at my room.
+
+- **Acceptance Criteria (AC):**
+  - When the child opens My Room and something is new since their last visit, Zakio walks in, reacts, and walks out:
+    - a new item (bought, a gift or from a Mystery Box): he points at it — "I love your new bed!";
+    - a new trophy: he claps while the trophy glows softly on the shelf;
+    - new hearts from visitors: "3 friends visited your room and left hearts!"
+  - At most one visit per opening, with the two newest things at most; nothing new, no visit. Never during the first-visit guide (Story 7).
+
+**21. User Story: Birthday in the Room** **As a** child, **I want** my room to celebrate my birthday, **so that** I feel Zakio loves me.
+
+- **Acceptance Criteria (AC):**
+  - On the child's birthday (from their date of birth, Epic 5; 29 February counts on 28 February in other years), in the family's time zone.
+  - **The room** wears balloons, a garland and a cake all day — decorations that take no spot — on the birthday and, if the child doesn't come that day, on their first visit within the next 7 days.
+  - **Zakio** comes in with the cake and sings a short birthday song; the avatar waves.
+  - **Zakio's gift:** a wrapped box labelled "From Zakio — Happy Birthday!", opened like a Mystery Box (Epic 11). Inside, a special birthday item (earned only; a different one each year, e.g., a party hat, a balloon ceiling hanging). It goes to its spot if empty, otherwise to storage. An unopened box waits in the room.
+  - **The parent:** a push notification at 9:00 that morning from the server — even if the app hasn't been opened for a long time: "Happy birthday, Ahmed! Zakio has a special gift waiting in his room." If the account has an email, a birthday email with the same greeting and gift, with an unsubscribe link.
+  - **Parent Dashboard:** that day, "Today is Ahmed's birthday — send him a gift!": one extra parent gift that needs no played days (Story 19, once the parent gift is live).
+  - **Privacy:** visitors never see the birthday decorations or the date.
+
+**22. User Story: The Room Album** **As a** child, **I want** an album of how my room looked over time, **so that** I see how much I've built.
+
+- **Acceptance Criteria (AC):**
+  - **Taken automatically:** the empty room on the first visit, then after every 5 changes (placing, swapping, removing), when the garden is bought, and once a month if the room changed.
+  - Kept on our side with the child's account, each with its date; at most 60 — the first (empty) one always stays, then the oldest go first.
+  - **The album** — free, never in a spot — lies on the desk once there are two pictures (on the bookshelf without a desk; beside the rug without either). Tapping it opens big pages, each a picture of the room with its date; swiping turns the page.
+  - **Private:** visitors don't see the album.
+  - **Parents:** in the room view from the Parent Dashboard, the album too, plus "Then & Now": the first picture beside today's room, as one picture to share (Story 18's rules).
+  - _Dev Note:_ a snapshot is saved as the room's list of items and spots and drawn again when opened — no image files, almost no storage.
+
+**23. User Story: Calm Room Sounds** **As a** child, **I want** my room to sound alive, **so that** it feels like a real place.
+
+- **Acceptance Criteria (AC):**
+  - In My Room only: very quiet, light background sounds — birds by day, soft crickets at night, following the window.
+  - They fade in and out, follow the music key's mute and the phone's silent switch, and never cover Zakio's voice (owner, 2026-12-05).
 
 #### Values the Team Can Change Without an Update (Remote Config)
 
@@ -99,17 +138,19 @@ _Part 1 (the card "Child Profile") holds the description, the principles, the av
 - The garden: its level (5) and its price.
 - The trophies shown on the shelf (6), the hearts per visitor per day (1), and the photo size.
 - The parent gift: the days needed (3) and the time it can be sent.
+- The birthday push time (9:00) and the album's rhythm and size (every 5 changes, 60 pictures).
 
 #### Dependencies
 
 - **Epic 4 (Parent Dashboard):** viewing and sharing the child's room; the gift badge.
-- **Epic 5 (Add New Child):** the parent's quick avatar step.
+- **Epic 2 (Authentication):** the parent's email, for the birthday email.
+- **Epic 5 (Add New Child):** the parent's quick avatar step and the child's date of birth.
 - **Epic 6 (Mode Transition):** the My Room tab; the first Child Mode start opens My Room once; the Parent Gate and re-locking.
 - **Epic 7 (Lessons Track):** chapter badges for the shelf; "Let's take a lesson" opens the track.
 - **Epic 9 (End Lesson):** the coins a lesson pays (the price unit) and the player level.
 - **Epic 10 (Rank):** league trophies; visiting from the leaderboard.
 - **Epic 11 (Mystery Box):** room items as rewards; the gift's opening.
-- **Epic 12 (Loyalty):** milestone trophies and items; the Welcome Week item; the weekly report's gift button.
+- **Epic 12 (Loyalty):** milestone trophies and items; the Welcome Week item; the weekly report's gift button; the notification rules (the birthday push is the second server push).
 - **Epic 14 (Shop):** sells room items, garden items and clothes.
 - **Epic 15 (Friends):** visiting friends' rooms.
 
@@ -122,3 +163,4 @@ _Part 1 (the card "Child Profile") holds the description, the principles, the av
 - Showing who gave a heart, or a child's real photo to other children.
 - Licensed characters, brands or real logos.
 - How the avatar and items are drawn (decided at implementation).
+- **Planned for later, not in this version:** the avatar uses the room's items — waters the plant, sleeps on the bed, sits at the desk, and so on.
