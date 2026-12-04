@@ -20,15 +20,15 @@
 
 #### 2. User Story: The Child Sandbox Environment (Restricted Navigation)
 
-**As a** child playing in the app, **I want** to only see my game map, profile, and rankings, **so that** I don't get distracted by complicated parent settings.
+**As a** child playing in the app, **I want** to only see my game map, rankings, shop and profile, **so that** I don't get distracted by complicated parent settings.
 
 - **Acceptance Criteria (AC):**
   - Once the "START" button is pressed, the app enters "Child Mode".
   - **Bottom Navigation Bar (Child Only):** A new, playful bottom navigation bar appears specifically for the child. It contains ONLY:
-    - **Home** (The main lesson map/track).
-    - **Play Center** (some practice gaming).
-    - **My Room / Profile** (Where they see their avatar and collected items).
-    - **Rankings** (Leaderboard).
+    - **Home** (The main lesson map/track). Every game lives inside the lessons — there is no separate play tab.
+    - **Rank** (Leaderboard, Epic 10).
+    - **Shop** (Spending Zak Coins, Epic 14).
+    - **Profile** (My Room: their avatar, room and trophies, Epic 13).
   - There is absolutely NO access to Parent Settings, Subscription plans, or other children's profiles from these tabs.
 
 #### 3. User Story: The "Exit to Parent" Gatekeeper Screen

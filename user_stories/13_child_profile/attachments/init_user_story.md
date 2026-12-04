@@ -1,6 +1,6 @@
 ### Epic 13: Child Profile — My Room (Avatar, Room, Garden & Visits)
 
-**Description:** "My Room" is the child's own place in Zakio and their profile: a cartoon avatar that looks like them, standing in a room that starts empty and that they furnish, spot by spot, with the Zak Coins they earn by learning — later with a garden outside. It plays on the child's imagination and their feeling of growing themselves and their home. Other children can visit the room, and parents can share it and, shortly after launch, send gifts into it. It is a tab of the child's navigation (Epic 6).
+**Description:** "My Room" is the child's own place in Zakio and their profile: a cartoon avatar that looks like them, standing in a room that starts empty and that they furnish, spot by spot, with the Zak Coins they earn by learning — later with a garden outside. It plays on the child's imagination and their feeling of growing themselves and their home. Other children can visit the room, and parents can share it and, shortly after launch, send gifts into it. It is the **Profile** tab of the child's navigation (Epic 6).
 
 **Roles:** the **child** builds their look and decorates; the **parent** sets the starting look, adds real photos, views, shares and sends gifts; **visitors** (other children) only look and leave a heart; **Zakio** is the guide.
 

@@ -18,7 +18,8 @@ _Part 1 (the card "Child Profile") holds the description, the principles, the av
 **12. User Story: Prices & Locks** **As a** business, **I want** prices that match learning effort, **so that** the room keeps the child coming back to lessons.
 
 - **Acceptance Criteria (AC):**
-  - Prices are set in **lessons of effort** (the Zak Coins a lesson pays, Epic 9), all in Remote Config:
+  - Every price is an amount of **Zak Coins**, set in Remote Config. Beside a price the app may show its effort ("≈ 2 lessons"), from the coins a lesson pays (Epic 9).
+  - A guide for setting prices:
     - a basic standalone item ≈ **2 lessons**; a nicer standalone item ≈ **5 lessons**;
     - a collection item ≈ **a week of lessons**;
     - big pieces (a deluxe bed or wardrobe, a car) ≈ **a month of lessons**;
@@ -30,9 +31,9 @@ _Part 1 (the card "Child Profile") holds the description, the principles, the av
 **13. User Story: Buying, Online & Offline** **As a** child, **I want** my purchases to work at once, even without internet, **so that** nothing stops my fun.
 
 - **Acceptance Criteria (AC):**
-  - Room and garden items are bought in the room's spot picker (Story 6) or in the Shop tab (Epic 14). A Shop purchase offers "Put it in my room", which opens the room at that spot.
+  - Room and garden items are bought in the room's spot picker (Story 6) or in the Shop tab (Epic 14), where a new item is placed in its spot at once (Epic 14).
   - **Offline-first:** a purchase or placement is saved on the phone at once and synced as soon as the phone is online, so visitors see the update quickly.
-  - The server checks the coin balance when it syncs. A purchase it cannot confirm (only possible by tampering) is undone quietly: the item leaves and the coins come back.
+  - The server checks every purchase when it syncs (Epic 14, Purchase Security). A purchase it rejects (only possible by tampering) is undone quietly: the item leaves and the coins come back.
 
 #### Phase 4: The Garden
 
