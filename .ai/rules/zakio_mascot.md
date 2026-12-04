@@ -171,8 +171,9 @@ does there. Scenes are the mascot's moves turned into places, with the same cont
 | `scenes/` | one file per scene; `zakio_scenes.dart` is the `ZakioScenes` registry |
 
 - **The stage** owns the clock and **one** Zakio. Given several scenes and a `page` (a
-  `PageView`'s position), it cross-fades and slides them, walks Zakio from one scene's spot to
-  the next, and runs only the settled scene's clock and cues. Right-to-left screens draw the
+  `PageView`'s position), it cross-fades and slides them, carries Zakio from one scene's spot
+  to the next — facing the child, **never walking** (the owner found the walk between pages
+  looked bad, 2026-12-05) — and runs only the settled scene's clock and cues. Right-to-left screens draw the
   scenes mirrored (never Zakio). Reduced motion shows each scene's poster frame.
 - **A scene is pure:** a `const` class that stores nothing; it draws from `f.t` (since it came
   on screen, even mid-swipe — for entrances and drifts) and `f.cycleT` (within its cycle, which
@@ -180,6 +181,10 @@ does there. Scenes are the mascot's moves turned into places, with the same cont
   finishing inside it; a move with a direction gives its mirrored twin), `mascotFeet` (where he
   stands; a scene may move him, e.g. hops between steps — then time the travel to the move),
   `paintBehind` and `paintFront`.
+- **A story that ends plays once:** when the scene's point is reaching somewhere (the top of the
+  steps), set `repeats` to false — its cues play once, then it holds its last moment until it
+  leaves the screen. Never send Zakio back to replay a climb (owner, 2026-12-05). A scene that
+  repeats should look natural doing it again (a wave, an idea).
 - **Colours:** neutral things (ground, cards, clouds, strings) take the theme's surfaces
   through `f.colors`, so the scene fits light and dark; props take `ZakioScenePalette`. Every
   colour goes through `f.tint(...)` so the scene fades as one. Check contrast on cream *and*

@@ -31,13 +31,47 @@ void main() {
     }
   });
 
-  test('the steps scene puts Zakio on each step top between hops, and ends where it began', () {
+  test('the steps scene climbs once and ends with Zakio on the top step', () {
     final steps = ZakioScenes.steps;
-    expect(steps.mascotFeet(0), steps.mascotFeet(steps.cycle - 0.01));
+    expect(steps.repeats, isFalse);
     final first = steps.mascotFeet(0.4);
     final top = steps.mascotFeet(4);
     expect(top.dy, lessThan(first.dy));
     expect(top.dx, greaterThan(first.dx));
+    expect(steps.mascotFeet(steps.cycle), top);
+  });
+
+  test('the welcome scene only waves hello', () {
+    expect(ZakioScenes.welcome.cues.map((cue) => cue.move), [ZakioMoves.wave]);
+  });
+
+  testWidgets('a scene that plays once holds its last moment: Zakio stays on the top step', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(extensions: const [AppThemeColors.light]),
+        home: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(width: 360, height: 300, child: ZakioStage(scenes: [ZakioScenes.steps])),
+        ),
+      ),
+    );
+    Future<Offset> zakioAfter(double seconds) async {
+      for (var t = 0.0; t < seconds; t += 0.05) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      return tester.getTopLeft(find.byType(ZakioMascot));
+    }
+
+    final start = await zakioAfter(0.3);
+    final top = await zakioAfter(ZakioScenes.steps.cycle);
+    expect(top.dy, lessThan(start.dy));
+    // Every frame long after the climb — past where a repeating cycle would
+    // send him back down.
+    for (var i = 0; i < 2 * ZakioScenes.steps.cycle / 0.25; i++) {
+      expect(await zakioAfter(0.25), top);
+    }
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
   });
 
   test("the puzzle snaps shut on Zakio's aha", () {

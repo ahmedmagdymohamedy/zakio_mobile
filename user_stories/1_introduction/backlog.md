@@ -5,6 +5,7 @@
 
 ## Changes
 
+- 2026-12-05 — Owner's changes to the pages' animation: Zakio no longer walks between pages (he glides, facing the parent); page 1 only waves (no jump for joy — also on the temporary Coming-soon screen); page 3's climb plays once and he stays on the top step instead of hopping down to climb again.
 - 2026-12-04 — The app's Arabic is always Modern Standard Arabic, never a dialect (owner; design guidelines §3b). The introduction's Arabic copy was checked and already is; its wording is still to confirm.
 - 2026-12-03 — Intro music changed at the owner's request ("this music is for sleep"): "Happy Vibes" by Ruskerdax (CC0, a light, cheerful loop) replaces "Bluebonnet"; levelled to the same quiet loudness.
 - 2026-12-03 — Calm background music in the introduction (owner): "Bluebonnet" by Kistol (CC0, soft piano loop), quiet, fading in and out, paused when the app leaves the screen, iOS silent switch respected, mixed with other audio; a music key (top start corner) mutes it, remembered on the phone. New package `audioplayers`, new `AudioManager`.

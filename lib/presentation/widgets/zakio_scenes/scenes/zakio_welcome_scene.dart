@@ -12,7 +12,8 @@ typedef _C = ZakioCurves;
 
 /// "Welcome!" — a happy little world: a soft island, clouds drifting by,
 /// balloons in the brand's colours floating up and bobbing, twinkles here
-/// and there. Zakio stands on the island, waves hello, then jumps for joy.
+/// and there. Zakio stands on the island and waves hello — only that (the
+/// owner, 2026-12-05: no celebration here), again each cycle.
 final class ZakioWelcomeScene extends ZakioScene {
   const ZakioWelcomeScene();
 
@@ -25,7 +26,7 @@ final class ZakioWelcomeScene extends ZakioScene {
   double get posterTime => 2.2;
 
   @override
-  List<ZakioCue> get cues => const [ZakioCue(0.35, ZakioMoves.wave), ZakioCue(3.4, ZakioMoves.celebrate)];
+  List<ZakioCue> get cues => const [ZakioCue(0.35, ZakioMoves.wave)];
 
   @override
   Offset mascotFeet(double cycleT) => _feet;

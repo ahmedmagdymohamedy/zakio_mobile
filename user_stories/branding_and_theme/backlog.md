@@ -5,6 +5,7 @@
 
 ## Changes
 
+- 2026-12-05 — `ZakioStage` no longer walks Zakio between scenes (he glides, facing the viewer; owner). Scenes can play once (`repeats` false: cues once, then hold the last moment) — Steps now does, ending on the top step; Welcome only waves (no celebrate). Mascot rule §7 updated.
 - 2026-12-03 — `AppIconButton`: the app's icon button (a square secondary key on `ClickableWidget`), first used for the introduction's music key.
 - 2026-12-03 — Zakio is on real screens (splash, introduction). New moves: land, think, hop (right / left), point (right / left); celebrate keeps smiling eyes in and out. New: scenes (environments) and `ZakioStage` with four scenes (welcome, puzzle, steps, progress), the ZAKIO wordmark drawn from the logo's letters, theme colour `logo`. The mascot rule now lets agents design new moves and scenes for any flow (owner).
 - 2026-12-02 — The app is light by default (brand cream, white cards) and dark when the phone is in dark mode (reverses "dark only", owner). The whole look is decided only in `app_theme.dart` (`AppThemeColors`, `context.appColors`, a guard test); launch screens follow the phone on Android, iOS and web. App icon set from the brand logo (Zakio's head on cream) with `flutter_launcher_icons`.

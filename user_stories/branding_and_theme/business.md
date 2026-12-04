@@ -82,9 +82,10 @@ The Zakio brand (a friendly purple companion character, round bold letters, a pa
 ### US-09: Zakio's little worlds (scenes)
 **As a** parent or child, **I want** Zakio to appear in little animated places, **so that** an idea is shown, not just told.
 **Acceptance criteria:**
-- Four places so far: **Welcome** (a soft island, clouds, rising balloons, flowers, twinkles), **Puzzle** (four pieces snapping together on his "aha!"), **Steps** (three steps he hops up, lighting a star on each), **Progress** (a parent's card filling with bars, a climbing line and a gold star).
+- Four places so far: **Welcome** (a soft island, clouds, rising balloons, flowers, twinkles), **Puzzle** (four pieces snapping together on his "aha!"), **Steps** (three steps he hops up once, lighting a star on each, and stays on top), **Progress** (a parent's card filling with bars, a climbing line and a gold star).
 - They look right on the light and the dark background, and are mirrored for Arabic (Zakio himself is never flipped).
-- Several places can share one Zakio: as the parent swipes, the places cross-fade and Zakio walks from one to the next.
+- Several places can share one Zakio: as the parent swipes, the places cross-fade and Zakio glides from one to the next, facing the viewer (he does not walk between them).
+- A place either repeats its little story while it is shown (a wave, an idea) or plays it once and stays at the end (Steps: he stays on the top step).
 - With reduced motion each place stands still on its best moment.
 - Any screen may show any of them; new ones are added one at a time.
 

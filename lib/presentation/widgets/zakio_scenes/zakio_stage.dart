@@ -14,9 +14,11 @@ import 'package:zakio/presentation/widgets/zakio_scenes/zakio_scene.dart';
 ///
 /// One Zakio for all the [scenes]: [page] says which scene shows (1.5 =
 /// halfway from the second to the third, as a `PageView` reports it). While
-/// the page moves, the scenes cross-fade and slide a little, and Zakio walks
-/// from one scene's spot to the next; once it settles, that scene's clock
-/// runs and its cues play. Without [page] the first scene simply plays.
+/// the page moves, the scenes cross-fade and slide a little, and Zakio is
+/// carried from one scene's spot to the next, still facing the child — he
+/// does not walk there (the owner found the walk looked bad, 2026-12-05);
+/// once it settles, that scene's clock runs and its cues play. Without
+/// [page] the first scene simply plays.
 ///
 /// Right-to-left screens draw the scenes mirrored (Zakio himself is never
 /// mirrored — his cues pick their mirrored twin). With reduced motion every
@@ -53,13 +55,6 @@ class _ZakioStageState extends State<ZakioStage> with SingleTickerProviderStateM
   /// settled page (its cycle and cues — so no cue is missed mid-swipe).
   late List<double> _shown;
   late List<double> _times;
-
-  /// Zakio's feet last frame (design units) and how long he keeps walking
-  /// after the page stops moving under him.
-  double _lastFeetX = double.nan;
-  double _walkHold = 0;
-
-  static const double _walkHoldSeconds = 0.18;
 
   @override
   void initState() {
@@ -123,25 +118,27 @@ class _ZakioStageState extends State<ZakioStage> with SingleTickerProviderStateM
       if (!isVisible) _times[i] = 0;
     }
     if (isSettled) _advance(current, dt);
-    _walk(isSettled, dt);
     _clock.tick();
   }
 
-  /// Runs the settled scene's clock and plays every cue it passes.
+  /// Runs the settled scene's clock and plays every cue it passes. A scene
+  /// that does not repeat stops at the end of its story.
   void _advance(int index, double dt) {
     final scene = widget.scenes[index];
     final before = _times[index];
-    final after = before + dt;
+    if (!scene.repeats && before >= scene.cycle) return;
+    final after = scene.repeats ? before + dt : math.min(before + dt, scene.cycle);
     _times[index] = after;
     for (final cue in scene.cues) {
-      if (_passes(cue.at, before, after, scene.cycle)) {
+      final isPassed = scene.repeats ? _passes(cue.at, before, after, scene.cycle) : cue.at > before && cue.at <= after;
+      if (isPassed) {
         final move = cue.moveFor(isMirrored: _isMirrored);
         move.loops ? _zakio.loop(move) : _zakio.play(move);
       }
     }
   }
 
-  /// True when the cycle time [at] falls in (before, after].
+  /// True when the cycle time [at] falls in (before, after], on any lap.
   static bool _passes(double at, double before, double after, double cycle) {
     final lap = (before / cycle).floorToDouble() * cycle;
     for (final start in [lap, lap + cycle]) {
@@ -149,20 +146,6 @@ class _ZakioStageState extends State<ZakioStage> with SingleTickerProviderStateM
       if (t > before && t <= after) return true;
     }
     return false;
-  }
-
-  /// While the page moves Zakio across, he walks toward where he is going.
-  void _walk(bool isSettled, double dt) {
-    final feetX = _feet(_page).dx * (_isMirrored ? -1 : 1);
-    final dx = _lastFeetX.isNaN ? 0.0 : feetX - _lastFeetX;
-    _lastFeetX = feetX;
-    if (!isSettled && dx.abs() > 0.05) {
-      _walkHold = _walkHoldSeconds;
-      _zakio.loop(dx > 0 ? ZakioMoves.walkRight : ZakioMoves.walkLeft);
-    } else if (_walkHold > 0) {
-      _walkHold -= dt;
-      if (_walkHold <= 0 && _zakio.isLooping) _zakio.stop();
-    }
   }
 
   /// Zakio's feet at [page] (design units, unmirrored): between two scenes,
@@ -181,7 +164,12 @@ class _ZakioStageState extends State<ZakioStage> with SingleTickerProviderStateM
     return scene.mascotFeet(_cycleTime(scene, index));
   }
 
-  double _cycleTime(ZakioScene scene, int index) => _reducedMotion ? scene.posterTime : _times[index] % scene.cycle;
+  double _cycleTime(ZakioScene scene, int index) {
+    if (_reducedMotion) return scene.posterTime;
+    final time = _times[index];
+    // Not `%` for a story that ends: at its end that would start it over.
+    return scene.repeats ? time % scene.cycle : math.min(time, scene.cycle);
+  }
 
   @override
   Widget build(BuildContext context) {

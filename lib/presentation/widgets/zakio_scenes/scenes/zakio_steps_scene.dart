@@ -10,9 +10,11 @@ import 'package:zakio/presentation/widgets/zakio_scenes/zakio_scene_palette.dart
 
 typedef _C = ZakioCurves;
 
-/// "Step by step" — three chunky steps rise in the reading direction. Zakio hops up one step at a time; each step's
-/// star lights up as he lands, he celebrates on the top one, then bounces
-/// back down to start again. Level-up chevrons float up beside the top.
+/// "Step by step" — three chunky steps rise in the reading direction. Zakio
+/// hops up one step at a time; each step's star lights up as he lands, and
+/// he celebrates on the top one and stays there: the climb plays once (the
+/// owner, 2026-12-05 — going back down to climb again looked odd). Level-up
+/// chevrons float up beside the top.
 final class ZakioStepsScene extends ZakioScene {
   const ZakioStepsScene();
 
@@ -21,19 +23,26 @@ final class ZakioStepsScene extends ZakioScene {
   static const double _stepWidth = 88;
   static const double _stepBottom = 286;
 
-  /// The cycle, in seconds: hop up at [_hopUp1] and [_hopUp2], celebrate on
-  /// top, hop back down at [_hopDown].
+  /// The story, in seconds: hop up at [_hopUp1] and [_hopUp2], then
+  /// celebrate on top.
   static const double _hopUp1 = 0.8;
   static const double _hopUp2 = 2.2;
   static const double _celebrateAt = 3.1;
-  static const double _hopDown = 6;
   static const double _hop = ZakioHop.duration;
+
+  /// The extra arc of a hop between steps, so he clears the step's edge (the
+  /// hop's own arc is small at this size).
+  static const double _hopLift = 22;
 
   /// When the feet touch down after a hop that starts at [start].
   static double _landing(double start) => start + ZakioHop.airEnd * _hop;
 
+  /// The celebration ends at 5.7 s; then he stays on the top step.
   @override
-  double get cycle => 7.4;
+  double get cycle => 6;
+
+  @override
+  bool get repeats => false;
 
   @override
   double get posterTime => 4.2;
@@ -43,7 +52,6 @@ final class ZakioStepsScene extends ZakioScene {
     ZakioCue(_hopUp1, ZakioMoves.hopRight, ZakioMoves.hopLeft),
     ZakioCue(_hopUp2, ZakioMoves.hopRight, ZakioMoves.hopLeft),
     ZakioCue(_celebrateAt, ZakioMoves.celebrate),
-    ZakioCue(_hopDown, ZakioMoves.hopLeft, ZakioMoves.hopRight),
   ];
 
   static Offset _onStep(int i) => Offset(_stepX[i], _stepTop[i]);
@@ -52,22 +60,19 @@ final class ZakioStepsScene extends ZakioScene {
   Offset mascotFeet(double cycleT) {
     final c = cycleT;
     if (c < _hopUp1) return _onStep(0);
-    if (c < _hopUp1 + _hop) return _between(0, 1, c - _hopUp1, 22);
+    if (c < _hopUp1 + _hop) return _between(0, 1, c - _hopUp1);
     if (c < _hopUp2) return _onStep(1);
-    if (c < _hopUp2 + _hop) return _between(1, 2, c - _hopUp2, 22);
-    if (c < _hopDown) return _onStep(2);
-    if (c < _hopDown + _hop) return _between(2, 0, c - _hopDown, 30);
-    return _onStep(0);
+    if (c < _hopUp2 + _hop) return _between(1, 2, c - _hopUp2);
+    return _onStep(2);
   }
 
   /// Partway through a hop from step [from] to [to], [s] seconds in: he
-  /// travels only while in the air, on an extra arc of [lift] so he clears
-  /// the step's edge (the hop's own arc is small at this size).
-  static Offset _between(int from, int to, double s, double lift) {
+  /// travels only while in the air, on the extra arc of [_hopLift].
+  static Offset _between(int from, int to, double s) {
     final p = s / _hop;
     final travel = _C.smooth(_C.seg(p, ZakioHop.airStart, ZakioHop.airEnd));
     final arc = _C.hop(p, ZakioHop.airStart, ZakioHop.airEnd);
-    return Offset.lerp(_onStep(from), _onStep(to), travel)! - Offset(0, lift * arc);
+    return Offset.lerp(_onStep(from), _onStep(to), travel)! - Offset(0, _hopLift * arc);
   }
 
   static const List<Color> _faces = [ZakioScenePalette.blue, ZakioScenePalette.purple, ZakioScenePalette.gold];
@@ -86,11 +91,11 @@ final class ZakioStepsScene extends ZakioScene {
   }
 
   /// How lit step [i]'s star is: the first always, the others from the
-  /// moment he lands on them until he hops back down.
+  /// moment he lands on them.
   static double _lit(int i, double c) {
     if (i == 0) return 1;
     final landed = _landing(i == 1 ? _hopUp1 : _hopUp2);
-    return _C.easeOutBack(_C.seg(c, landed, landed + 0.3), 2.4) * (1 - _C.smooth(_C.seg(c, _hopDown, _hopDown + 0.4)));
+    return _C.easeOutBack(_C.seg(c, landed, landed + 0.3), 2.4);
   }
 
   static void _paintStar(ZakioSceneFrame f, int i, double c) {

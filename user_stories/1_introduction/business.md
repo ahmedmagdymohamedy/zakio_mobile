@@ -26,7 +26,7 @@ A parent opening Zakio for the first time should feel, within seconds, that this
 ### US-02: Page 1 — the hook (welcome and emotion)
 **As a** first-time parent, **I want** an emotionally engaging welcome, **so that** I immediately feel Zakio is a premium, safe and joyful place.
 **Acceptance criteria:**
-- A little world: Zakio stands on a soft island under drifting clouds while balloons in the brand's colours float up and bob, flowers pop up and twinkles sparkle; he waves hello, then jumps for joy with confetti — again and again while the parent reads.
+- A little world: Zakio stands on a soft island under drifting clouds while balloons in the brand's colours float up and bob, flowers pop up and twinkles sparkle; he waves hello — only that, no jump for joy — and waves again every few seconds while the parent reads.
 - Headline "Welcome to Zakio!" and subtitle "Where fun meets learning in a safe environment."
 - The shared controls of US-06.
 
@@ -40,7 +40,7 @@ A parent opening Zakio for the first time should feel, within seconds, that this
 ### US-04: Page 3 — adaptive learning
 **As a** first-time parent, **I want** to learn that the app adapts to my child's level, **so that** I trust it won't be boring or frustrating.
 **Acceptance criteria:**
-- Growth, level by level: three chunky steps rise in the reading direction; Zakio hops up them one at a time, each step's star lights up as he lands, he celebrates on the top step, then bounces back down to start again; level-up arrows float up beside the top.
+- Growth, level by level: three chunky steps rise in the reading direction; Zakio hops up them one at a time, each step's star lights up as he lands, and he celebrates on the top step and stays there (he never goes back down to climb again; coming back to the page plays the climb again); level-up arrows float up beside the top.
 - Headline "Grows With Your Child" and subtitle "Smart placement tests ensure your child always plays at the perfect difficulty level."
 - The shared controls of US-06.
 
@@ -55,7 +55,7 @@ A parent opening Zakio for the first time should feel, within seconds, that this
 ### US-06: Navigation and gestures
 **As a** parent going through the introduction, **I want** clear controls, **so that** I can move at my own pace or skip it.
 **Acceptance criteria:**
-- Swiping moves between pages, anywhere on the screen — Zakio walks from one little world to the next as the page turns, and the worlds cross-fade.
+- Swiping moves between pages, anywhere on the screen — Zakio glides from one little world to the next as the page turns, still facing the parent (he does not walk), and the worlds cross-fade.
 - Dots at the bottom show how many pages there are and which one is shown (a screen reader says "Page 2 of 4").
 - "Skip" sits at the top corner on pages 1–3 (top right in English, top left in Arabic) and goes straight to sign-in, finishing the introduction for good.
 - "Next" sits at the bottom corner on pages 1–3 (bottom right in English, bottom left in Arabic) and turns to the next page.

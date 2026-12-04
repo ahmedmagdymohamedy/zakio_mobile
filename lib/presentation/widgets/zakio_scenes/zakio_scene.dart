@@ -29,9 +29,15 @@ abstract final class ZakioSceneMetrics {
 abstract class ZakioScene {
   const ZakioScene();
 
-  /// Seconds before [cues] play again. The drawing may run on the clock
-  /// freely (see [ZakioSceneFrame.t] and [ZakioSceneFrame.cycleT]).
+  /// Seconds before [cues] play again — or, for a scene that does not
+  /// [repeats], how long its little story lasts. The drawing may run on the
+  /// clock freely (see [ZakioSceneFrame.t] and [ZakioSceneFrame.cycleT]).
   double get cycle;
+
+  /// False for a story that ends, like reaching the top of the steps: its
+  /// cues play once, then the scene holds its last moment until it leaves
+  /// the screen (coming back plays it again).
+  bool get repeats => true;
 
   /// The moment that best sums the scene up — shown still when the phone
   /// asks for reduced motion.
@@ -74,7 +80,8 @@ class ZakioSceneFrame {
   double t = 0;
 
   /// Seconds into the current cycle — for what repeats with the
-  /// [ZakioScene.cues]. Runs only while the scene is the settled page.
+  /// [ZakioScene.cues]. Runs only while the scene is the settled page, and
+  /// stops at [ZakioScene.cycle] when the scene does not repeat.
   double cycleT = 0;
 
   /// 1 while the scene is shown; falls to 0 as it is swiped away. Every

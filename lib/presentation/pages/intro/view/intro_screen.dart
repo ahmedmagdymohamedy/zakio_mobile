@@ -22,8 +22,8 @@ import 'package:zakio/presentation/widgets/zakio_scenes/zakio_scenes.dart';
 /// Swipe, "Next", "Skip" or the back gesture move through them; "Get
 /// Started" on the last page — or Skip — finishes it for good.
 ///
-/// One Zakio and one stage sit behind the swipeable words, so Zakio walks
-/// from scene to scene as the pages turn.
+/// One Zakio and one stage sit behind the swipeable words, so Zakio moves
+/// along from scene to scene as the pages turn.
 class IntroScreen extends StatelessWidget {
   const IntroScreen({super.key});
 
