@@ -9,8 +9,8 @@
 - **Acceptance Criteria (AC):**
   - The screen displays input fields for: Child's Name, Age, and Gender.
   - **Dev Note / UI:** Display an informative tooltip next to the "Age" field stating: _"Age does not affect the game's difficulty; our smart test determines their actual level."_
-  - Provide a horizontal scrollable list of high-quality, friendly Zakio avatars for the parent to choose from.
-  - The "Next" button remains disabled until all mandatory fields and an avatar are selected.
+  - **Quick Avatar:** Instead of a fixed list of avatars, the parent sets the child's starting look in a few taps on the cartoon avatar — boy or girl (from the Gender field), skin tone, hair style and hair colour. A ready look is pre-selected, so this takes seconds. The child completes it later in their room (Epic 13, Child Profile).
+  - The "Next" button remains disabled until all mandatory fields are filled (the avatar always has a ready look).
 
 1. **User Story: Accessibility Needs Assessment** **As a** system, **I want** to ask the parent if the child has any physical or cognitive challenges, **so that** I can dynamically adjust the app's UI/UX to accommodate their specific needs.
 

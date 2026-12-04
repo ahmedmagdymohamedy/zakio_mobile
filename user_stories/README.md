@@ -53,7 +53,7 @@ not on the board (`security`, `monitoring`, `branding_and_theme`, `release`) hav
 | `10_rank` | Rank (Zakio Leagues) | A weekly league of 30 players of the same rank: the weekly reset status, the track of animal tiers and the leaderboard zones — a positive, safe competition. | Not built yet |
 | `11_mystery_box` | Mystery Box & Loot Reveal | The shared reward reveal, triggered by rank promotions, chapter completions and daily tasks: anticipation, haptics, a multi-tap opening and tier celebrations, then back to where the child was. | Not built yet |
 | `12_loyalty` | Loyalty (Daily Streak, Reminders, Welcome Week & Weekly Report) | What brings the child back every day: a daily streak counted in days, with streak freezes, a kind earn-back and milestone celebrations; a streak screen and a shareable streak card; few, named reminders to the parent, including a last-call countdown; Welcome Week gifts; and a weekly report for the parent with screen time. | Not built yet |
-| `13_child_profile` | Child Profile | To confirm — the Trello card has no description yet. | Not built yet |
+| `13_child_profile` | Child Profile — My Room (Avatar, Room, Garden & Visits) | The child's own place and profile: a cartoon avatar that looks like them, a room that starts empty and is furnished spot by spot with Zak Coins earned by learning, a trophy shelf, a garden opened later, visits with hearts, a shareable picture, and gifts from the parents. | Not built yet |
 | `14_shop` | Shop | To confirm — the Trello card has no description yet. | Not built yet |
 | `15_friends` | Friends | To confirm — the Trello card has no description yet. | Not built yet |
 | `16_get_premium_plan` | Get Premium Plan | To confirm — the Trello card has no description yet. | Not built yet |
