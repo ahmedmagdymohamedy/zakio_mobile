@@ -10,5 +10,5 @@
 # - a relation is a field of the other type (`child: Child!`), never a raw id;
 # - every change to a type that already shipped is backwards compatible.
 #
-# No tables yet.
+# No tables yet. The planned tables, drawn from the user stories: ../zakio_erd.md
 # ─────────────────────────────────────────────────────────────────────────────
