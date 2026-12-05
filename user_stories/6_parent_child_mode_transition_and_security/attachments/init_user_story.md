@@ -64,3 +64,25 @@
   - The child cannot bypass this screen.
   - The only available action is the "Parents Only" padlock icon in the corner, which requires the PIN to unlock the app or extend the time.
 
+
+#### 6. User Story: Age Rules (Growing Up)
+
+**As a** parent of an older child, **I want** my child to do some things alone once they are old enough, **so that** Zakio grows with them and I'm not needed for everything.
+
+- **Acceptance Criteria (AC):**
+  - Zakio starts with children aged 3–6 and will grow up to 18. At launch no action unlocks; the rules are ready so that growing needs no rebuild.
+  - **One list, one place:** every action that needs a parent today has one entry here, with the age from which the child does it alone. Other epics point to this list and never state an age. A new parent-only action in any epic adds one entry; nothing else changes.
+    - Sharing the streak card from the child zone (Epic 12, Story 7) — alone from **13**.
+    - Sharing the room picture from the child zone (Epic 13, Story 18) — alone from **13**.
+    - Putting a real photo in a frame (Epic 13, Story 8) — alone from **13**.
+    - Managing friends: inviting, accepting, removing (Epic 15, Story 5) — alone from **13**.
+  - **The age** comes from the date of birth (Epic 5), counted on the trusted time (Epic 12, Story 2), so moving the phone's clock changes nothing. The server checks it at the moment of the action.
+  - **Countries:** each action has one default age. A country gets its own age only when the team adds it to an exception list; every other country uses the default.
+  - **Unlocked:** the action shows in the child zone without the padlock or the Parent Gate. Nothing else changes: Child Mode and the "Exit to Parent" gate stay.
+  - **The parent stays in charge:**
+    - when a child reaches an action's age, the child's card on the Parent Dashboard (Epic 4) shows a one-time banner: "Ahmed is 13 — he can now share and manage his friends by himself";
+    - the child's settings then show a **"Still needs me"** switch for each unlocked action, to keep it with the parent;
+    - a parent can make an action stricter than the list, never looser.
+  - **Between two children:** each child follows their own age. An action that involves two children, such as a friendship, still needs the younger child's parent.
+  - **Never unlocked by age:** leaving Child Mode for the parent zone, the parent's settings, deleting a child or the account, and anything with real money (Epic 16).
+  - Every age and every country exception is changed from Remote Config, without an app update.

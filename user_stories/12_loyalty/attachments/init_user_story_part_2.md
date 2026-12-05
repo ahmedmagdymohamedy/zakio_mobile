@@ -16,7 +16,7 @@ _Part 1 (the card "Loyalty") holds the description, the Engagement Principles an
   - **Fresh wording:** rotating texts in the app's language, never the same words day after day.
   - **Honest:** while a child still has a freeze, no text says the streak will be lost.
   - **Safe tap:** in Child Mode, a tap opens the Child Sandbox as it was — never skipping the Parent Gate (Epic 6).
-  - _Dev Note:_ local notifications planned on the phone — no server push, no cost — except the iPhone Countdown (Story 10) and the birthday greeting (Epic 13). The cap keeps the plan within the iPhone's limit of 64.
+  - _Dev Note:_ local notifications planned on the phone — no server push, no cost — except the iPhone Countdown (Story 10), the birthday greeting (Epic 13) and the new-friend notification (Epic 15). The cap keeps the plan within the iPhone's limit of 64.
 
 **9. User Story: Reminder 1 — At the Usual Time** **As a** parent, **I want** a reminder at the time my child usually learns, **so that** the lesson fits our routine.
 

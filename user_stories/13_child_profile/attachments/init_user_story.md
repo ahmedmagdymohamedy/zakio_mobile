@@ -44,7 +44,7 @@ _Part 2 (the card "Child Profile — Part 2") holds the items and buying, the ga
 
 - **Acceptance Criteria (AC):**
   - **Idle:** one calm idle (breathing, blinking), the same for everyone.
-  - **Hi:** the avatar waves hi to whoever enters the room — the child, a visitor, or the parent viewing it.
+  - **Hi:** the avatar waves hi to whoever enters the room — the child, a visitor, or the parent viewing it. A visiting child's avatar stands facing it and waves back (Story 17).
   - **Joy:** a short happy jump when an item lands in the room.
   - **Clothes follow the body:** when an arm moves, the sleeve moves with it; nothing floats or clips.
   - Motions are never sold.
@@ -87,7 +87,7 @@ _Part 2 (the card "Child Profile — Part 2") holds the items and buying, the ga
 
 - **Acceptance Criteria (AC):**
   - Buying a frame buys its **frame design**. What's inside is chosen any time, for free: one of **6 built-in pictures** (Zakio's own art) or a **real photo**.
-  - **Real photo:** choosing it opens the Parent Gate (Epic 6). The parent picks a photo from the gallery or the camera and crops it to a square; then the app returns to the room and locks the device again (as in Epic 12, Story 7).
+  - **Real photo:** choosing it opens the Parent Gate (Epic 6), until the child reaches the age for adding photos alone (Epic 6, Age Rules). The parent picks a photo from the gallery or the camera and crops it to a square; then the app returns to the room and locks the device again (as in Epic 12, Story 7).
   - **Privacy:** a real photo is seen only by this family, on its own devices. Visitors see the frame with its built-in picture instead (Story 17), and a shared picture hides it unless the parent switches it on (Story 18).
   - **Storage, kept tidy:**
     - the photo is made small before upload and kept in the family's private online storage, so it survives a new phone;

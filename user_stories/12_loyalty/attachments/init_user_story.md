@@ -80,7 +80,7 @@
 
 - **Acceptance Criteria (AC):**
   - **The Card:** the big streak number and unit, Zakio celebrating, the child's avatar and first name, and a small, tasteful Zakio logo at the bottom. No QR code or link, nothing else about the child. In the app's language.
-  - **From the child zone:** Share first opens the Parent Gate (Epic 6: PIN or Face ID / Touch ID). Once passed, the app releases its lock, shows the card and opens the phone's share sheet.
+  - **From the child zone:** Share first opens the Parent Gate (Epic 6: PIN or Face ID / Touch ID), until the child reaches the age for sharing alone (Epic 6, Age Rules). Once passed, the app releases its lock, shows the card and opens the phone's share sheet.
   - **Back to the child:** when sharing ends, the app returns to the Streak screen in Child Mode and locks the device to Zakio again by itself (Epic 6 Automatic App Lock, with its Android confirmation and iPhone fallback).
   - **From the parent zone:** the parent can share any child's card from the Parent Dashboard (Epic 4) or the milestone banner (Story 5), with no gate.
   - _To confirm:_ the card's shape (square, or tall for stories).

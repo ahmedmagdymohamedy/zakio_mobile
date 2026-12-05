@@ -61,14 +61,15 @@ _Part 1 (the card "Child Profile") holds the description, the principles, the av
 **16. User Story: My Card** **As a** child, **I want** my name and my achievements at a glance, **so that** I feel proud.
 
 - **Acceptance Criteria (AC):**
-  - A small card above the room: the avatar's face, the child's first name, level and Zak Coins.
+  - A small card above the room: the avatar's face, the child's first name, level and Zak Coins. Beside it, the Friends button (Epic 15).
   - Tapping it opens **My Card**: the streak (days), the current league, the number of trophies and hearts — pictures and numbers only.
 
 **17. User Story: Visiting a Room** **As a** child, **I want** to visit other children's rooms and leave a heart, **so that** we enjoy each other's rooms safely.
 
 - **Acceptance Criteria (AC):**
   - Opened from a player's row in the Rank leaderboard (Epic 10) or from Friends (Epic 15).
-  - **Read-only:** the avatar waves hi to the visitor; no picker, storage, Shop or editing. Only the first name, avatar, level, room and garden show.
+  - **Two avatars:** the visitor's avatar comes into the room; both stand in the middle, turned a little toward each other, and wave hi.
+  - **Read-only:** no picker, storage, Shop or editing. Only the first name, avatar, level, room and garden show.
   - **Tapping an item** shows its picture and where it comes from: the Shop (a coin icon) or how it is earned. It counts as interest for the visitor's next goal (Epic 14, Story 13).
   - **Real photos are hidden:** frames show their built-in picture.
   - **Heart:** a visitor can tap a big heart, once per day per room.
@@ -80,7 +81,7 @@ _Part 1 (the card "Child Profile") holds the description, the principles, the av
 - **Acceptance Criteria (AC):**
   - **The picture:** the room (or the whole house, once the garden is bought), the avatar, the child's first name, and a small, tasteful Zakio logo — no QR code or link.
   - **Real photos:** a clear switch on the share screen, "Show [Child's Name]'s real photos", **off** by default, with one line saying what it shows.
-  - **From the child zone:** a share button with a padlock opens the Parent Gate; the app releases its lock, shares, returns to the room and locks the device again (Epic 6; as in Epic 12, Story 7).
+  - **From the child zone:** a share button with a padlock opens the Parent Gate (until the child reaches the age for sharing alone, Epic 6, Age Rules); the app releases its lock, shares, returns to the room and locks the device again (Epic 6; as in Epic 12, Story 7).
   - **From the parent zone:** on the Parent Dashboard (Epic 4) the parent opens "[Child's Name]'s Room" — view-only, real photos shown — and shares it from there.
 
 #### Phase 6: The Parent Gift (shortly after launch)
@@ -152,7 +153,7 @@ _Part 1 (the card "Child Profile") holds the description, the principles, the av
 - **Epic 11 (Mystery Box):** room items as rewards; the gift's opening.
 - **Epic 12 (Loyalty):** milestone trophies and items; the Welcome Week item; the weekly report's gift button; the notification rules (the birthday push is the second server push).
 - **Epic 14 (Shop):** sells room items, garden items and clothes.
-- **Epic 15 (Friends):** visiting friends' rooms.
+- **Epic 15 (Friends):** visiting friends' rooms; the Friends button beside My Card.
 
 #### Not in This Epic
 
